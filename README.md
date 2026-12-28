@@ -1,8 +1,8 @@
 # Skill Original
 
-English summary: A collection of 37 original agent skills (SKILL.md format), written in Indonesian, validated with the official skill-creator validator. Copy any folder from `skills/` into `~/.claude/skills/` (Claude Code) or your agent's skills directory to install.
+English summary: A collection of 38 original agent skills (SKILL.md format), written in Indonesian, validated with the official skill-creator validator. Copy any folder from `skills/` into `~/.claude/skills/` (Claude Code) or your agent's skills directory to install.
 
-Koleksi 37 skill agent original berbahasa Indonesia, dibuat dengan skill creator dan divalidasi validator resminya (semua lulus "Skill is valid!").
+Koleksi 38 skill agent original berbahasa Indonesia, dibuat dengan skill creator dan divalidasi validator resminya (semua lulus "Skill is valid!").
 
 ## Cara install
 
@@ -13,9 +13,10 @@ cp -r skill-original/skills/<nama-skill> ~/.claude/skills/
 
 Untuk Muse/agent lain: salin folder skill ke direktori skills agent tersebut.
 
-## Daftar skill (37)
+## Daftar skill (38)
 
 - `1000-gaya-animasi`
+- `auto-skill-finder`
 - `build-purpose-verification`
 - `business-radar`
 - `cari-ide-bisnis-lokasi`
