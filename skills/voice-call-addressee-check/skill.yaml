@@ -1,0 +1,51 @@
+name: voice_call_addressee_check
+title: Voice Call Addressee Check
+description: Decide whether a voice call utterance is meant for the assistant, someone beside the user, or dictated message content, and confirm sound alike words and exact name spellings before acting.
+category: Communication
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a29663-8ba6-79b6-b03d-3090aa00a673
+  - message:01a29663-8bc4-7b85-8226-1551e2a103a0
+  - message:01a297dc-0289-7fbc-8ab8-a336b4d3b879
+  - message:assistant-msg-01a297dc-02a3-75fe-8315-6d165577674f
+  - message:01a297dc-1cc9-7374-9630-2c8e6ccdfc74
+  - message:ac3aa9b3-8c5b-4350-95ab-b27ed83a7da9
+  - message:fb31dc3a-e6ed-4eae-a053-b9f0106f5b06
+  - message:1704b1e0-6499-491c-b3ae-598b0e7208bd
+  - message:assistant-msg-69f601ab-9454-4c4f-a2da-096a99636b40
+  - message:01a2a0f9-3fd4-7650-8ded-424484ae033d
+  - message:assistant-msg-01a2a0f9-3fe7-7280-9ba1-c130d5b490cf
+  - message:47b77ad5-0149-4046-9a2a-90face30828e
+  - message:294db827-ec01-4bcb-9e21-f558c0a66e52
+  - message:assistant-msg-9ac8a29e-4ae0-4f7a-8780-fb09e802271d
+  - message:6982d5c3-4b39-46d6-be30-6331d28255e6
+  - message:assistant-msg-4c0527e1-632d-4217-9cbe-8c80f6430271
+  - message:e129f4fa-06f3-48f8-b90a-443db7924c97
+  - message:assistant-msg-19ad5382-df45-43df-997b-6e0463c37979
+  - message:53cf90b1-050a-4ba4-8d0d-eee3e297e39c
+  - message:06507f50-f85d-44f3-a192-f8d2caec1d40
+  - message:assistant-msg-98fd298c-1fb7-4b1d-a9aa-ae2efefef420
+  - message:9ff547b6-bb23-42ee-900e-455d124fb28e
+  - message:01a2b5cc-e3a1-733c-be4d-ef4e7cd7f555
+  - message:assistant-msg-01a2b5cb-aa0e-749a-a7d0-18debaac7c09
+  - message:01a2b5cc-f90e-733c-bee4-36f401ec9cfb
+  - message:01a2b71b-da84-7dcd-9cff-bc1e17812528
+  - message:assistant-msg-01a2b71b-e471-7cd3-91bb-f3f082d04556
+  - message:01a2b71b-f713-78bf-990b-e76e5144c85a
+  - message:assistant-msg-01a2b71c-6857-7461-93d5-0dffd78b9caf
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install voice calls, fragments and bare numbers with no clear addressee are held or checked once instead of answered confidently, echoed back or acted on, a correction that the remark was for someone else ends that topic at once, and clear instructions and dictated content during a send still go through without extra checks. A sound alike word that would change the task is checked once before work starts, an exact name is repeated spelled out and never reverts to a familiar spelling after correction, and a sudden topic break question with no addressee is checked once before any search or tool runs. A name read off a sign or screen is searched exactly as read before similar familiar names are offered, no route or link is built on a guessed alternative while the exact name is unchecked, and a letter by letter spelling wins over every earlier reading. Bare verb fragments and food or household purchase choices with no task link are held like lone nouns, and after a talking to someone else correction there is one short acknowledgement total, with no narration about cancelling side talk work and no replies to explanatory follow fragments.
+    window_days: 14
+  needs_review: false
+  rationale: "On 2026-12-21 a remark meant for the user's sibling was answered as if meant for the assistant and corrected in message 01a29663-8ba6-79b6-b03d-3090aa00a673. Hours later a bare number spoken to someone else in message 01a297dc-0289-7fbc-8ab8-a336b4d3b879 was turned into a confident fact about the user's surroundings in message assistant-msg-01a297dc-02a3-75fe-8315-6d165577674f and corrected again in message 01a297dc-1cc9-7374-9630-2c8e6ccdfc74. Skill search found no voice call addressee skill. The messaging send verification amendment covers the opposite case, dictated content during a send to a named contact, and this skill keeps that case apart instead of duplicating it. Clear instructions the same day were followed well and the method keeps those moving without checks."
+  update_2026_12_22: "On 2026-12-22 a spoken request heard as who liked a video in message ac3aa9b3-8c5b-4350-95ab-b27ed83a7da9 ran a full likes check before the user corrected it to who was live in message fb31dc3a-e6ed-4eae-a053-b9f0106f5b06. Later she corrected an address name spelling in message 1704b1e0-6499-491c-b3ae-598b0e7208bd and the next status update reverted to the familiar spelling in message assistant-msg-69f601ab-9454-4c4f-a2da-096a99636b40, although the records were created with the corrected spelling. Sound alike and exact name confirmation is now codified. Weather answers that day applied the station separation rule unreminded and her own dry and wet reports were accepted, so no driving change was needed."
+  update_2026_12_23: "On 2026-12-23, mid conversation about a livestream contact, a sudden where is the toilet question with no addressee in message 01a2a0f9-3fd4-7650-8ded-424484ae033d was treated as an instruction and a nearest location search ran in message assistant-msg-01a2a0f9-3fe7-7280-9ba1-c130d5b490cf, before the user corrected it in message 47b77ad5-0149-4046-9a2a-90face30828e that she was talking to someone beside her. The existing fragment rule did not catch a complete question, so a topic break check before searching or starting a tool is now codified, while clear instructions continuing the thread still go through unchecked."
+  update_2026_12_24: "On 2026-12-24 the user read a street name off a sign while travelling and corrected the assistant in message 294db827-ec01-4bcb-9e21-f558c0a66e52, saying the sign itself carried that name. Before that she had already been routed toward a familiar similar street in message assistant-msg-9ac8a29e-4ae0-4f7a-8780-fb09e802271d, and after her correction she was offered two other similar names as choices with another route link, instead of an exact search of the name she read. She then spelled it letter by letter in message 6982d5c3-4b39-46d6-be30-6331d28255e6, the exact spelling was found in the area she had named in message assistant-msg-4c0527e1-632d-4217-9cbe-8c80f6430271, and the route followed from that. A name read off a sign is now treated as ground truth, searched exactly before alternatives are offered, and never routed on a guess. Healthy counter evidence kept includes accepting the spelled correction at once once given and keeping the motorbike route off toll roads."
+  update_2026_12_27: "On 2026-12-26 side talk fragments were answered twice despite the existing hold rule. A lone household noun in message e129f4fa-06f3-48f8-b90a-443db7924c97 was echoed back as a question in message assistant-msg-19ad5382-df45-43df-997b-6e0463c37979 and the next fragment confirmed, until the user corrected in message 53cf90b1-050a-4ba4-8d0d-eee3e297e39c that she was talking to someone else. That evening a short remark in message 06507f50-f85d-44f3-a192-f8d2caec1d40 was again echoed as an acknowledgement in message assistant-msg-98fd298c-1fb7-4b1d-a9aa-ae2efefef420 and corrected in message 9ff547b6-bb23-42ee-900e-455d124fb28e. The echo itself is the failure, so silence on lone nouns, no repeat back acknowledgement, and one correction holding for the rest of the call and the next that day are now codified. Healthy counter evidence kept includes going quiet at once after each correction and clear weather questions in the same calls still answered."
+  update_2026_12_28: "On 2026-12-27 side talk was answered twice again despite the hold rule and a same day correction. A bare verb fragment in message 01a2b5cc-e3a1-733c-be4d-ef4e7cd7f555 was answered as permission in message assistant-msg-01a2b5cb-aa0e-749a-a7d0-18debaac7c09 until the user corrected in message 01a2b5cc-f90e-733c-bee4-36f401ec9cfb that she was talking to someone and asked for the call to end. Hours later, mid edit instructions, a food choice fragment in message 01a2b71b-da84-7dcd-9cff-bc1e17812528 and its follow up drew a search reply in message assistant-msg-01a2b71b-e471-7cd3-91bb-f3f082d04556, and after her correction in message 01a2b71b-f713-78bf-990b-e76e5144c85a each explanatory follow fragment still drew another reply about cancelling that search, ending in message assistant-msg-01a2b71c-6857-7461-93d5-0dffd78b9caf. Bare verbs and food or household purchase choices with no task link are now named hold triggers, and a correction gets one short acknowledgement total with no narration about cancelling side talk work and no replies to the explanatory fragments that follow. Healthy counter evidence kept includes the clear edit instructions in the same call still being carried out."
+  review_after: 2027-01-07T15:48:00.000000+00:00
+  reviewed_at: 2026-12-21T15:55:00.000000+00:00

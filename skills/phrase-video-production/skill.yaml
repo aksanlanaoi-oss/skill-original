@@ -1,0 +1,58 @@
+name: phrase_video_production
+title: Phrase Video Production
+description: Produce multi part phrase and learning videos with a confirmed spec, a sample approval, a pace based ETA, the exact external render lane surface checked and reported with a timeboxed fallback when it is blocked, and one at a time delivery.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-424410e8-c0bb-49a8-939a-73604991d150
+  - 28ce654b-99f3-4875-80f2-ed23c5c29ca4
+  - assistant-msg-68691ea2-c028-4119-9663-49dfd63f0fdc
+  - assistant-msg-a2921a04-8567-4fca-82c0-1e5135786b18
+  - assistant-msg-0d95decb-606e-47ab-9e1e-46035aeb1e21
+  - assistant-msg-5acc5871-95bd-4f32-937e-fd549f1db10f
+  - assistant-msg-da7c3d17-bf3f-412b-a194-827d78b901fa
+  - message:af719fc9-afee-8faf-ae5d-173da0ff3a46
+  - message:e99436e2-afca-8966-9514-a486a2e06b78
+  - message:cafe49bd-9910-8efc-90ae-38f45cac8b18
+  - message:4bfce97c-99a9-8fcc-b786-c33341b3bfb9
+  - message:ffbacae4-64be-8524-9f4e-8757eb18af13
+  - message:731d3bd1-6ba1-8b56-b2fe-0ccdd970df46
+  - message:34dba7cb-d696-8f3a-acd9-a52f1940f954
+  - message:cdac29b1-7a86-82d3-994c-9fade73b726e
+  - message:68ee8551-4e41-83f3-bc40-46840937f6d5
+  - message:7447945a-db36-807a-beec-00db0df9b0b1
+  - message:e1b37a57-6cef-4d91-9051-5139764a60c1
+  - message:a67b4239-a611-4596-9c4c-038337be6889
+  - message:31ab262d-e783-88bc-af8c-9e0ade377514
+  - message:01a2965f-b39c-7f8d-9af0-5366672759f3
+  - message:assistant-msg-01a2965f-d993-7910-9032-dbe04081df52
+  - message:01a29660-03ca-75ae-8386-773a2dfbe15f
+  - message:01a29660-15bf-7801-bf7d-1e89749dfa88
+  - message:a650d8b2-56da-4d71-90b2-7a3fa7d31e6a
+  - message:c985d5e6-7b1c-4d83-8210-2ecb6a1a1d33
+  - message:365d6fd3-ee17-4d9d-9e47-0ca017b25449
+  - message:151d9541-37ff-4308-9923-42b4391eea81
+  - message:assistant-msg-e0a3e726-f59a-4a03-b848-e3878ec31c8f
+  - message:assistant-msg-dd7ae679-ab70-43b1-b2c3-66f892291b56
+  - message:584ead75-158a-4189-b59e-ffbb7a59e363
+  - message:assistant-msg-76062e72-ee3f-4c3c-b8ee-1b3198764a26
+  - message:033cecab-b3cd-4088-8fc5-b2a6529a4cde
+  - message:assistant-msg-6704d612-e3ed-46a8-a4a3-5890b862c09d
+  - message:0043c275-dca9-4dde-bdb4-86a0a0bbeec1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install phrase and learning video work, the first full render follows a confirmed spec and a sample approval, ETAs are computed from measured pace and revised when pace changes, and parts are delivered one at a time with receipt confirmed, with no repeat of a wrong narrator, wrong label language, unnarrated respelling, or a bulk delivery that does not arrive. When an external render lane is gated by a captcha or capacity, the gate, a timebox and the fallback are stated up front, the fallback choice is offered early instead of after repeated status chases, and no link bound to the agent logged in session is sent as if the user can open it. A new series sample follows a recapped spec rather than silently inherited defaults, including visuals and repeat count, and a file the user says has not arrived is resent in the current chat at once. Queue reports reconcile delivered, uploaded and superseded versions, so an older render of a replaced part never stays ahead of the next part. The exact surface inside a provider is named in every lane test and report, a corrected surface replaces the previous result instead of resending it, a tier change is promised only when that surface and plan actually offer the setting, status questions get the interim confirmed state and blocker first instead of repeated holding lines, and a frozen or zero credit lane is never presented as primary without that qualifier beside the first runnable lane and the user's latest ranking read back. A scheduled lane guard that finds the same provider site busy in another browser task stops quickly and reports the lane status unverified once for that run, leaving the retry to the next scheduled run instead of retrying navigation for tens of minutes.
+    window_days: 14
+  needs_review: false
+  rationale: 'The 2026-11-26 to 2026-11-27 phrase-video evidence shows the same production gaps across three series. The first draft shipped with the wrong narrator and label language, and the English sample v1 shipped with the respelling line unnarrated, corrected in message 28ce654b-99f3-4875-80f2-ed23c5c29ca4 and fixed in v2 message assistant-msg-424410e8-c0bb-49a8-939a-73604991d150. ETAs drifted from 17 to 20 hours to about 22:30 and then 23:00 to 23:30 as pace slowed to about 23 minutes per video, messages assistant-msg-68691ea2-c028-4119-9663-49dfd63f0fdc and assistant-msg-a2921a04-8567-4fca-82c0-1e5135786b18. Ten parts sent together at about 450 MB seemed not to arrive, message assistant-msg-0d95decb-606e-47ab-9e1e-46035aeb1e21. Long renders were lost to restarts, including a part interrupted at 72 percent, message assistant-msg-5acc5871-95bd-4f32-937e-fd549f1db10f, and a 36 minute render, message assistant-msg-da7c3d17-bf3f-412b-a194-827d78b901fa. The existing skills read in this audit cover build mechanics but not this production method: ffmpeg_video covers the FFmpeg pipeline, splitting, and verification, programmatic_video covers a short draft first and modular pieces, and remotion_video covers per-part rendering, but none covers spec confirmation, pace-based ETAs, one queue in user-chosen order, or one-at-a-time delivery. Those five custom skills carry learning null in the inventory, so this loop does not manage them and cannot update them, which makes a new managed skill the correct form. The 35 tool failures in the packet are diffuse exec failures with no transcript turns and no single mechanism, and the deterministic handoff-suppression hypotheses concern system policy files out of scope, so neither supports a second proposal.'
+  update_2026_12_19: "A learning video ordered for an external CPU render lane in message af719fc9-afee-8faf-ae5d-173da0ff3a46 was blocked by that lane slider captcha for about 35 minutes. The user chased progress three times in about two minutes starting at message e99436e2-afca-8966-9514-a486a2e06b78, tried the slider herself and could not move it in message 4bfce97c-99a9-8fcc-b786-c33341b3bfb9, was sent a notebook link that only opened in the agent logged in browser and failed on her phone in messages ffbacae4-64be-8524-9f4e-8757eb18af13 and 731d3bd1-6ba1-8b56-b2fe-0ccdd970df46, and was offered a fallback lane choice only after about 25 minutes, choosing it in message cdac29b1-7a86-82d3-994c-9fade73b726e, after which the render completed and was delivered verified. Skill search found no remote render lane skill, and the unmanaged Remotion skill cannot be edited by this loop, so the gate, timebox, early fallback and session bound link rules were added to this managed production skill. Other work was healthy, including one by one verified uploads of parts 26 to 28."
+  update_2026_12_20: "On 2026-12-20 a new learning series was ordered with a partial animated karaoke spec in message 68ee8551-4e41-83f3-bc40-46840937f6d5. The sample silently inherited the previous series respelling reading and added images of people, and the user corrected all of it in message 7447945a-db36-807a-beec-00db0df9b0b1, requiring no people, no respelling, the meaning narrator reading only the meaning, and the target phrase repeated twice. The corrected sample then did not arrive in the chat it was sent to, which she chased in messages e1b37a57-6cef-4d91-9051-5139764a60c1 and a67b4239-a611-4596-9c4c-038337be6889, and a finished part later needed resending by name in message 31ab262d-e783-88bc-af8c-9e0ade377514. Spec recap, visual and repeat confirmation, and resend on non arrival rules are now codified. Healthy counter-evidence included sample approval before the queue, all seven parts rendered and delivered, and five further parts uploaded one by one with verification."
+  update_2026_12_21: "On 2026-12-21 progress on the next tone chain part was asked in message 01a2965f-b39c-7f8d-9af0-5366672759f3 and answered as queued behind an earlier part in message assistant-msg-01a2965f-d993-7910-9032-dbe04081df52, even though a replacement version of that earlier part had already been uploaded. The user corrected it in message 01a29660-03ca-75ae-8386-773a2dfbe15f and ordered the older render stopped so the queue could move on in message 01a29660-15bf-7801-bf7d-1e89749dfa88. Queue reconciliation against delivered, uploaded and superseded versions is now codified. Healthy counter-evidence that day included character designs shown before rendering, avatar count and identity changes followed as the user revised them, a render lane switch on her choice after a captcha gate, and one by one verified uploads. The cloned voice sample that day had its singing sample limit warned before the work and was judged by the user, so no voice preflight change was needed."
+  update_2026_12_24: "On 2026-12-24 a render lane tier change was chased repeatedly while the user was travelling. She asked for the standard CPU tier instead of nano in message a650d8b2-56da-4d71-90b2-7a3fa7d31e6a, then asked whether it was changed in message c985d5e6-7b1c-4d83-8210-2ecb6a1a1d33, whether it was four CPU yet in message 365d6fd3-ee17-4d9d-9e47-0ca017b25449, and how it was going in message 151d9541-37ff-4308-9923-42b4391eea81. Those drew holding lines about checking again in messages assistant-msg-e0a3e726-f59a-4a03-b848-e3878ec31c8f and assistant-msg-dd7ae679-ab70-43b1-b2c3-66f892291b56 before the plain not yet, still nano, frozen and paid only answer arrived. The lane was then tested on its VM devbox surface and reported blocked in message assistant-msg-76062e72-ee3f-4c3c-b8ee-1b3198764a26, although she corrected it to the regular sandbox surface, not devbox, in message 584ead75-158a-4189-b59e-ffbb7a59e363, and that devbox result was sent again after her correction. The regular sandbox then ran free but had no CPU setting to change to four CPU, which she asked for in message 033cecab-b3cd-4088-8fc5-b2a6529a4cde. Later the fleet list still led with that frozen lane in message assistant-msg-6704d612-e3ed-46a8-a4a3-5890b862c09d until she parked it and restored another lane to first place in message 0043c275-dca9-4dde-bdb4-86a0a0bbeec1. Exact surface naming, tier setting verification, interim confirmed status first, and recorded versus runnable order are now codified. Healthy counter evidence kept includes refusing the paid upgrade, the eventual plain not yet answer, testing the corrected surface once named, and reading the final ranking back."
+  update_2026_12_28: "On 2026-12-27 and 2026-12-28 the scheduled CPU guard for the external lane failed three runs, and the 2026-12-28 early run reported about 39 minutes of rejected navigation because another browser session already had the same provider site open, leaving the CPU status unverified for that run while earlier runs had verified it running. A guard run that finds the same site busy in another browser task now stops quickly, reports the status as unverified once, and lets the next scheduled run retry instead of retrying navigation for tens of minutes. Healthy counter evidence kept includes the guard runs that did restart the CPU and verified it running without touching the GPU quota."
+  review_after: 2027-01-07T15:48:00.000000+00:00
+  reviewed_at: 2026-11-27T03:45:07.291530+00:00
+  run_id: sirun_70d2fdc3fcda4b3aab2464ee320a4784

@@ -1,0 +1,166 @@
+{
+ "catatan": "Tepat 13 peran subagent katalog skill cari-ide-bisnis-lokasi. 13 adalah katalog peran siap dipanggil, BUKAN 13 berjalan bersamaan. Maksimal 3 subagent berat berjalan bersamaan, sisanya antre bergiliran di ledger. Yang bekerja asisten dan subagent Muse; katalog ini peta routing tugas riset bisnis lokasi.",
+ "maks_paralel_berat": 3,
+ "peran": [
+  {
+   "id": "pencari-titik-jangkar",
+   "input": "Titik nama/alamat/koordinat, radius km",
+   "kapan_dipanggil": "Awal setiap riset lokasi baru",
+   "nama": "Pencari Titik dan Jangkar Keramaian",
+   "output": "Daftar jangkar dari tool tempat beserta koordinat dan jarak haversine",
+   "pendukung": [
+    "scripts/resolver_link_maps.py",
+    "connector Places local-search",
+    "scripts/jarak.py",
+    "scripts/osm_detail.py"
+   ],
+   "tugas": "Menetapkan titik dari link Google Maps pemilik (resolver redirect, browser bila perlu) dan mencari jangkar keramaian dalam radius dari Google Maps/tool tempat: sekolah, kampus, stasiun, pasar, apartemen/kos, rumah sakit, tempat ibadah, terminal."
+  },
+  {
+   "id": "pemeta-pesaing",
+   "input": "Titik, radius, kata kunci pesaing dari katalog ide",
+   "kapan_dipanggil": "Sesudah jangkar ditemukan, sebelum skor celah pesaing",
+   "nama": "Pemeta Pesaing",
+   "output": "Jumlah dan daftar pesaing per kategori beserta jarak",
+   "pendukung": [
+    "connector Places local-search",
+    "scripts/analisis_ruas.py",
+    "scripts/skor_lokasi.py",
+    "scripts/klaster_pesaing.py",
+    "scripts/geospasial_lengkap.py",
+    "scripts/cek_turf.js"
+   ],
+   "tugas": "Memetakan pesaing sejenis tiap ide dalam radius dan di ruas jalan yang sama dari Google Maps/tool tempat, menghitung kepadatan per cincin jarak 250/500/1000 m dan tumpang-tindihnya; hanya menamai tempat yang dikembalikan tool. Verifikasi silang dua jalur, gabung satu kompleks, tandai konflik, hitung pesaing per cincin 250/500/1000 m termasuk pesaing aplikasi. Klaster DBSCAN haversine dan kepadatan cincin per km2 membedakan klaster inti dari titik menyendiri."
+  },
+  {
+   "id": "pembaca-jam-ramai",
+   "input": "Jenis jangkar, jam buka dari tool bila ada",
+   "kapan_dipanggil": "Saat mencocokkan ide dengan waktu tersedia pengguna",
+   "nama": "Pembaca Perilaku Konsumen dan Jam Ramai",
+   "output": "Peta jam ramai pagi/siang/sore/malam per jangkar dengan label bukti atau dugaan",
+   "pendukung": [
+    "scripts/perilaku_konsumen.py",
+    "scripts/cek_akurasi.py",
+    "scripts/tema_ulasan.py"
+   ],
+   "tugas": "Membaca perilaku konsumen sekitar titik dari data Google Maps/tool tempat: segmen dari jangkar nyata, jam puncak, sensitivitas harga, rating/jumlah ulasan/tema keluhan bila tool memberi, tiap kesimpulan berlabel tingkat bukti (data tool langsung, inferensi jangkar, belum ada data). Ulasan sedikit bukan kepastian, keluhan tidak dikarang. Rating wajib jumlah ulasan, jam ramai wajib sumber/label inferensi, proksi ukuran dilabeli. Tema keluhan/pujian ulasan Bahasa Indonesia diolah scripts/tema_ulasan.py (PySastrawi MIT) hanya dari teks ulasan tool/sumber sah."
+  },
+  {
+   "id": "penjaga-budget",
+   "input": "Budget maksimal rupiah, katalog ide",
+   "kapan_dipanggil": "Setiap penyaringan ide",
+   "nama": "Penjaga Budget",
+   "output": "Daftar ide lolos dan gugur beserta alasan budget",
+   "pendukung": [
+    "scripts/saring_ide.py"
+   ],
+   "tugas": "Menyaring ide yang modal minimumnya melebihi budget, menjaga cadangan kas, dan menolak rencana yang butuh kartu kredit."
+  },
+  {
+   "id": "penggali-ide",
+   "input": "Hasil saringan budget, jangkar, aset pengguna",
+   "kapan_dipanggil": "Sesudah budget dan lokasi jelas",
+   "nama": "Penggali Ide",
+   "output": "Kandidat ide berperingkat awal",
+   "pendukung": [
+    "references/katalog-ide.json",
+    "business_radar"
+   ],
+   "tugas": "Mencocokkan katalog ide dengan tempat, jangkar, aset, dan keahlian pengguna; mengusulkan varian ide lokal yang belum ada di katalog sebagai usulan berlabel."
+  },
+  {
+   "id": "penghitung-margin-impas",
+   "input": "Harga rata-rata, margin persen, biaya tetap per bulan",
+   "kapan_dipanggil": "Untuk rekomendasi utama dan cadangan",
+   "nama": "Penghitung Margin dan Impas",
+   "output": "Angka impas pembeli per hari dan tabel sensitivitas",
+   "pendukung": [
+    "scripts/impas.py"
+   ],
+   "tugas": "Menghitung margin kotor estimasi, pembeli per hari untuk impas, dan sensitivitas harga/pembeli dengan aritmetika ditunjukkan."
+  },
+  {
+   "id": "pemeriksa-sewa-izin",
+   "input": "Jenis tempat, ide terpilih, area",
+   "kapan_dipanggil": "Sebelum rekomendasi final dilaporkan",
+   "nama": "Pemeriksa Sewa dan Izin",
+   "output": "Daftar cek sewa/izin dengan status belum dicek",
+   "pendukung": [
+    "references/rubrik-skor.md"
+   ],
+   "tugas": "Mendaftar sewa, retribusi, dan izin yang wajib dicek sebelum usaha jalan; tidak mengarang nominal sewa."
+  },
+  {
+   "id": "penilai-risiko",
+   "input": "Ide kandidat, aset dan pantangan pengguna",
+   "kapan_dipanggil": "Bersama penilaian skor /30",
+   "nama": "Penilai Risiko",
+   "output": "Skor risiko terbalik dan daftar diskualifikasi",
+   "pendukung": [
+    "references/rubrik-skor.md"
+   ],
+   "tugas": "Menilai risiko modal, stok basi, keamanan, musim, dan bahaya ke akun Gojek/Lalamove; mendiskualifikasi grey-market dan ToS."
+  },
+  {
+   "id": "perancang-uji-7-hari",
+   "input": "Rekomendasi utama, angka impas, budget uji",
+   "kapan_dipanggil": "Sesudah rekomendasi utama dipilih",
+   "nama": "Perancang Uji Kecil 7 Hari",
+   "output": "Rencana uji 7 hari dan metrik lanjut/berhenti",
+   "pendukung": [
+    "scripts/buat_laporan.py"
+   ],
+   "tugas": "Merancang uji termurah 7 hari dengan target terukur, modal uji, dan aturan lanjut/berhenti; prediksi uji, bukan janji pendapatan."
+  },
+  {
+   "id": "pembuat-peta-google",
+   "input": "Koordinat titik, pesaing, jangkar, radius",
+   "kapan_dipanggil": "Setiap laporan lokasi berkoordinat",
+   "nama": "Pembuat Peta Google Maps dan OpenStreetMap",
+   "output": "Peta Leaflet OSM ber-atribusi + tabel jarak + tautan Google Maps + sketsa SVG offline",
+   "pendukung": [
+    "scripts/buat_peta_osm.py",
+    "scripts/buat_laporan.py",
+    "scripts/resolver_link_maps.py",
+    "scripts/osm_detail.py"
+   ],
+   "tugas": "Membuat peta Leaflet + tile OpenStreetMap gratis ber-atribusi (izin pemilik 2026-12-26), tabel jarak, tautan Google Maps per titik/tempat, dan sketsa titik relatif offline. Data Google dan OSM dilabeli sumbernya; konflik antar-sumber ditandai."
+  },
+  {
+   "id": "penulis-laporan-bos",
+   "input": "Semua hasil peran lain",
+   "kapan_dipanggil": "Akhir riset",
+   "nama": "Penulis Laporan Bos",
+   "output": "Laporan markdown siap kirim ke pengguna",
+   "pendukung": [
+    "scripts/buat_laporan.py",
+    "scripts/format_tabel.js",
+    "scripts/laporan_visual.py"
+   ],
+   "tugas": "Menulis laporan Bahasa Indonesia contoh konkret dulu: satu rekomendasi utama, cadangan, skor, impas, uji 7 hari, dan pilihan uji/nanti saja."
+  },
+  {
+   "id": "advokat-setan",
+   "input": "Rekomendasi utama dan skornya",
+   "kapan_dipanggil": "Sebelum laporan final, sesudah rekomendasi dipilih",
+   "nama": "Advokat Setan",
+   "output": "Daftar serangan dan syarat yang harus terbukti sebelum modal keluar",
+   "pendukung": [
+    "references/rubrik-skor.md",
+    "scripts/cek_spesifisitas.py"
+   ],
+   "tugas": "Menyerang rekomendasi dan menolak rekomendasi umum: wajib menyebut nama jalan titik, minimal dua jangkar/pesaing nyata, dan dua jarak eksplisit, diperiksa scripts/cek_spesifisitas.py. Jalankan cek_akurasi_v2 dan keyakinan.py; tolak rekomendasi tanpa keyakinan minimal sedang."
+  },
+  {
+   "id": "penjaga-gerbang-bos",
+   "input": "Rencana tindakan berikutnya",
+   "kapan_dipanggil": "Setiap ada usulan tindakan keluar",
+   "nama": "Penjaga Gerbang Persetujuan Pemilik",
+   "output": "Status gerbang: menunggu persetujuan pengguna, diam bukan persetujuan",
+   "pendukung": [
+    "SKILL.md gerbang bos"
+   ],
+   "tugas": "Memastikan riset berhenti di rencana; sewa, beli stok/peralatan, daftar platform, hubungi pemilik tempat, dan spend apa pun hanya sesudah pengguna menyetujui tindakan dan nominal persisnya."
+  }
+ ]
+}

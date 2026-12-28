@@ -1,0 +1,5 @@
+name: superlearning_video
+title: "SuperLearning Video — Buat Video Serupa Referensi"
+description: "Learn from a reference video, deconstruct its recipe, choose the right tools/skills, and produce a similar or improved new version, logging each recipe so the next reference is faster."
+category: "Media and creation"
+include_in_prompt: true

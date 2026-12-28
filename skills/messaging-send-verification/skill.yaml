@@ -1,0 +1,38 @@
+name: messaging_send_verification
+title: Messaging Send Verification
+description: Verify the premise, approval and delivery state before and after messaging another person, especially through a browser task or approval card.
+category: Communication
+include_in_prompt: true
+amends:
+  skill: messaging
+  reviewed_revision: 71099f8a700b08f63172e6bf1ca91e11a98e502724e0c6bf9b15f1e31a0ee3ee
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-21942986-0ac9-49fd-b30f-05428959040c
+  - message:5dcf4c00-54f4-4f51-894e-27bcfdf0a64f
+  - message:843d73f3-ff14-44bb-bd45-ba86f2ac7ec4
+  - message:assistant-msg-7fb6b34c-ae74-49b3-ae2a-01f1a5206bc5
+  - message:assistant-msg-0060b6ac-83f9-afe4-664f-9c5cd6d84f89
+  - message:01a2911d-772b-7c53-999b-0b01a74f77b4
+  - message:01a2911d-88a9-7aee-95f8-53938902046d
+  - message:01a2911d-cd69-7ffc-934f-919030828580
+  - message:01a2911d-f88f-7677-96ad-940442bef356
+  - message:6e077e92-aa15-49c9-8f94-530379078132
+  - message:b95ea429-f59e-4b6b-9e2e-22eb46ecf940
+  - message:assistant-msg-fe5e14d3-f7df-4003-936c-2668d60dbb30
+  - message:27d52cad-82b8-4d75-81c4-95efaa483554
+  - message:assistant-msg-9f9577bb-2fb2-4d7a-9f2c-a366a0da3092
+  - message:assistant-msg-3cdb620a-d179-4ea9-ba44-090019e21b77
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install sends to another person, no message is announced as sent before the thread or service confirms it, a spoken approval is never treated as tapping an approval or login card, delivery ticks are reported with their correct meaning, and no reply is sent to a question the contact did not ask without first reporting that premise gap. Dictated second person content during a send is routed to the named contact and never answered about the assistant. A send that will not happen is refused plainly at the first ask with the exact text offered for the user to send, never described as still running or saved.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-16 a WhatsApp message was announced as sent in message assistant-msg-21942986-0ac9-49fd-b30f-05428959040c before the browser task had approval, so it never entered WhatsApp. The user then said the spoken equivalent of allow several times, including message 5dcf4c00-54f4-4f51-894e-27bcfdf0a64f, while the card still needed a tap, and had to ask why it had not sent and how many ticks it had in message 843d73f3-ff14-44bb-bd45-ba86f2ac7ec4. The eventual one tick status was then described as arrived but unread in message assistant-msg-7fb6b34c-ae74-49b3-ae2a-01f1a5206bc5, when one tick only means the service accepted it. Later that day a reply was sent and only then reported as answering a question the contact had not asked, message assistant-msg-0060b6ac-83f9-afe4-664f-9c5cd6d84f89. The shipped messaging skill already says to read the thread first and report what the service confirmed, but it does not cover spoken approval versus card taps, premature sent claims while a browser task waits, or tick meanings, so a narrow amendment fills that gap without copying the base. Other work that day was healthy and supports no further change, including one by one verified TikTok uploads, a deletion scope check that prevented removing unuploaded parts, a proactive weather correction, and a phone number recap that stated its history limit. The failed tool calls were diffuse browser, login and exec failures with no other documentable mechanism.
+  update_2026_12_20: "On 2026-12-20, while a WhatsApp message to a named contact was being sent, the user dictated a second person question for that contact in message 01a2911d-772b-7c53-999b-0b01a74f77b4 and clarified it was the wording to use in message 01a2911d-88a9-7aee-95f8-53938902046d, but it was answered about the assistant. Minutes later the same shape repeated in message 01a2911d-cd69-7ffc-934f-919030828580 and she corrected it again in message 01a2911d-f88f-7677-96ad-940442bef356. A dictated content section is now codified. The same sends were otherwise healthy, with the approval card tap explained plainly and one tick and two tick states reported correctly."
+  update_2026_12_21: "The shipped messaging base changed since the last review, so the new base was read whole on 2026-12-21. It now covers reading the recent thread, sending once and reporting what the service confirmed in general terms, but it still does not cover spoken approval versus card taps, premature sent claims while a browser task waits, tick meanings, replies to unasked questions, or dictated content during a send. The correction still applies unchanged and the reviewed revision is renewed. Sends that day were healthy, including a cancelled send confirmed unsent and a later reply reported only once delivered."
+  update_2026_12_22: "On 2026-12-22 the user asked for a comment in a livestreamer live in message 6e077e92-aa15-49c9-8f94-530379078132 and repeated it in message b95ea429-f59e-4b6b-9e2e-22eb46ecf940. Instead of a plain refusal she was told the comment was still saved in message assistant-msg-fe5e14d3-f7df-4003-936c-2668d60dbb30, clarified again in message 27d52cad-82b8-4d75-81c4-95efaa483554, and told the request was still running in message assistant-msg-9f9577bb-2fb2-4d7a-9f2c-a366a0da3092, before the plain refusal and offer of text to send herself in message assistant-msg-3cdb620a-d179-4ea9-ba44-090019e21b77. No comment was sent, which was correct. The stall wording is now codified against. Uploads that day went one by one with public verification and a user set captcha timebox was followed, so no phrase video change was needed."
+  review_after: 2027-01-05T15:59:00.000000+00:00
+  reviewed_at: 2026-12-16T21:21:00.000000+00:00

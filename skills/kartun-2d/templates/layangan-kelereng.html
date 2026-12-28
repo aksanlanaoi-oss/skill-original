@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bimo &amp; Sari — Layangan lalu Kelereng</title>
+<!--
+  Episode orisinal skill kartun-2d (karya asisten untuk pengguna, boleh komersial).
+  Bimo & Sari karakter orisinal. Gerakan pose-to-pose (anticipation,
+  follow-through, squash-stretch) mengikuti prinsip animasi klasik;
+  kelereng disimulasikan Matter.js (MIT) dan di-precompute per langkah
+  tetap supaya seek(t) deterministik. Jadwal dialog: __JADWAL_JSON__.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#87ceeb;overflow:hidden}
+  #panggung{display:block;width:100vw;height:100vh}
+  text{font-family:"DejaVu Sans","Noto Sans",sans-serif}
+</style>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/matter.min.js"></script>
+</head>
+<body>
+<svg id="panggung" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ec6ff"/><stop offset="0.6" stop-color="#bdeaff"/>
+      <stop offset="1" stop-color="#e8fbff"/>
+    </linearGradient>
+    <linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#3da33d"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="540" height="960" fill="url(#langit)"/>
+  <g id="matahari">
+    <circle cx="468" cy="96" r="40" fill="#ffd93b" stroke="#f5b301" stroke-width="5"/>
+    <g stroke="#f5b301" stroke-width="6" stroke-linecap="round">
+      <line x1="468" y1="34" x2="468" y2="18"/><line x1="468" y1="158" x2="468" y2="174"/>
+      <line x1="406" y1="96" x2="390" y2="96"/><line x1="530" y1="96" x2="546" y2="96"/>
+      <line x1="424" y1="52" x2="413" y2="41"/><line x1="512" y1="140" x2="523" y2="151"/>
+      <line x1="512" y1="52" x2="523" y2="41"/><line x1="424" y1="140" x2="413" y2="151"/>
+    </g>
+  </g>
+  <g id="awan1" fill="#ffffff" opacity="0.95">
+    <ellipse cx="110" cy="110" rx="58" ry="26"/><ellipse cx="150" cy="94" rx="42" ry="24"/>
+    <ellipse cx="70" cy="96" rx="34" ry="20"/>
+  </g>
+  <g id="awan2" fill="#ffffff" opacity="0.85">
+    <ellipse cx="330" cy="170" rx="46" ry="20"/><ellipse cx="362" cy="157" rx="32" ry="18"/>
+  </g>
+
+  <ellipse cx="60" cy="640" rx="300" ry="150" fill="#5cb85c"/>
+  <ellipse cx="510" cy="650" rx="280" ry="140" fill="#4da64d"/>
+  <g id="rumah-kiri">
+    <rect x="28" y="520" width="118" height="92" rx="6" fill="#fff3d6" stroke="#8a5a2b" stroke-width="4"/>
+    <polygon points="14,524 87,462 160,524" fill="#c0392b" stroke="#8a5a2b" stroke-width="4"/>
+    <rect x="70" y="556" width="34" height="56" rx="4" fill="#8a5a2b"/>
+    <rect x="38" y="540" width="24" height="24" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="112" y="540" width="24" height="24" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+  </g>
+  <g id="rumah-kanan">
+    <rect x="404" y="536" width="104" height="80" rx="6" fill="#ffe3ec" stroke="#8a5a2b" stroke-width="4"/>
+    <polygon points="392,540 456,486 520,540" fill="#7d4a21" stroke="#8a5a2b" stroke-width="4"/>
+    <rect x="440" y="568" width="30" height="48" rx="4" fill="#8a5a2b"/>
+    <rect x="414" y="552" width="22" height="22" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+  </g>
+  <g id="pohon">
+    <rect x="486" y="600" width="16" height="110" rx="7" fill="#7d4a21"/>
+    <g id="daun-pohon">
+      <circle cx="494" cy="566" r="52" fill="#2e9e4f"/>
+      <circle cx="456" cy="592" r="36" fill="#35b45a"/>
+      <circle cx="532" cy="592" r="34" fill="#27964a"/>
+      <circle cx="476" cy="552" r="7" fill="#ff5a5a"/><circle cx="512" cy="580" r="7" fill="#ff5a5a"/>
+      <circle cx="494" cy="606" r="7" fill="#ff5a5a"/>
+    </g>
+  </g>
+
+  <rect x="0" y="690" width="540" height="270" fill="url(#rumput)"/>
+  <path d="M210 960 L258 700 L292 700 L360 960 Z" fill="#e8cf9a"/>
+  <g id="rumput-tuft" stroke="#2f8f3a" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M40 830 q4 -22 10 -30 M56 832 q-2 -20 -10 -28"/>
+    <path d="M470 860 q4 -22 10 -30 M486 862 q-2 -20 -10 -28"/>
+    <path d="M120 900 q4 -22 10 -30 M136 902 q-2 -20 -10 -28"/>
+    <path d="M330 742 q4 -20 10 -27 M346 744 q-2 -18 -10 -25"/>
+  </g>
+  <g>
+    <circle cx="66" cy="872" r="8" fill="#ff7eb6"/><circle cx="66" cy="872" r="3" fill="#fff"/>
+    <circle cx="452" cy="742" r="8" fill="#ffd93b"/><circle cx="452" cy="742" r="3" fill="#fff"/>
+    <circle cx="170" cy="742" r="7" fill="#ffffff"/><circle cx="170" cy="742" r="3" fill="#ffd93b"/>
+  </g>
+
+  <!-- lingkaran kelereng di tanah -->
+  <g id="arena-kelereng" opacity="0">
+    <ellipse cx="270" cy="792" rx="150" ry="50" fill="#d9b878" opacity="0.55"/>
+    <ellipse cx="270" cy="792" rx="124" ry="40" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="14 9" opacity="0.95"/>
+  </g>
+  <g id="kelereng"></g>
+
+  <!-- tali + layangan + gulungan -->
+  <path id="tali-bayang" fill="none" stroke="#5b4a2f" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>
+  <path id="tali" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <g id="layangan">
+    <g id="layangan-badan">
+      <polygon points="0,-54 40,0 0,66 -40,0" fill="#ff5a5a" stroke="#c0392b" stroke-width="4"/>
+      <polygon points="0,-54 40,0 0,0" fill="#ffd93b"/>
+      <polygon points="0,66 -40,0 0,0" fill="#4da6ff"/>
+      <line x1="0" y1="-54" x2="0" y2="66" stroke="#c0392b" stroke-width="3"/>
+      <line x1="-40" y1="0" x2="40" y2="0" stroke="#c0392b" stroke-width="3"/>
+      <path id="ekor-layangan" d="M0 66 q14 26 -4 44 q-16 16 2 34" fill="none" stroke="#c0392b" stroke-width="4"/>
+      <polygon points="-4,104 12,112 -2,122" fill="#ffd93b"/>
+      <polygon points="-8,130 8,138 -6,148" fill="#4da6ff"/>
+    </g>
+  </g>
+  <g id="gulungan">
+    <circle r="17" fill="#c98a54" stroke="#7d4a21" stroke-width="4"/>
+    <circle r="10" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <circle r="3.5" fill="#7d4a21"/>
+    <line x1="0" y1="-17" x2="0" y2="-27" stroke="#7d4a21" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="17" x2="0" y2="27" stroke="#7d4a21" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g id="daun-angin" fill="#57b84a" opacity="0.9"></g>
+  <g id="karakter"></g>
+
+  <g id="judul">
+    <rect x="20" y="22" width="196" height="50" rx="25" fill="#ffffff" opacity="0.92"/>
+    <text x="118" y="56" text-anchor="middle" font-size="26" font-weight="bold" fill="#1d6fb8">Bimo &amp; Sari</text>
+  </g>
+
+  <g id="subtitle" opacity="0">
+    <rect x="30" y="866" width="480" height="82" rx="20" fill="#12324f" opacity="0.88"/>
+    <text id="sub-nama" x="54" y="898" font-size="21" font-weight="bold" fill="#ffd93b"></text>
+    <text id="sub-teks" x="54" y="928" font-size="22" font-weight="bold" fill="#ffffff"></text>
+  </g>
+</svg>
+
+<script>
+"use strict";
+const JADWAL = __JADWAL_JSON__;
+/* beat aksi dari timing kata aktual */
+const T_LEPAS = 9.27, T_SENTIL1 = 29.09, T_SENTIL2 = 37.36;
+
+const MULUT = [
+  '<path d="M-17 0 Q0 13 17 0" fill="none" stroke="#7a3b1e" stroke-width="5" stroke-linecap="round"/>',
+  '<g><rect x="-16" y="-6" width="32" height="14" rx="7" fill="#ffffff" stroke="#7a3b1e" stroke-width="4"/><line x1="-16" y1="1" x2="16" y2="1" stroke="#7a3b1e" stroke-width="3"/></g>',
+  '<ellipse cx="0" cy="3" rx="15" ry="12" fill="#8c3b2e"/><ellipse cx="0" cy="9" rx="9" ry="5" fill="#e56b6f"/>',
+  '<ellipse cx="0" cy="5" rx="18" ry="17" fill="#8c3b2e"/><rect x="-14" y="-11" width="28" height="9" rx="4" fill="#ffffff"/><ellipse cx="0" cy="14" rx="11" ry="6" fill="#e56b6f"/>',
+  '<ellipse cx="0" cy="4" rx="10" ry="12" fill="#8c3b2e"/>',
+  '<ellipse cx="0" cy="4" rx="7" ry="9" fill="#8c3b2e"/><ellipse cx="0" cy="4" rx="12" ry="13" fill="none" stroke="#7a3b1e" stroke-width="4"/>',
+  '<g><path d="M-16 -2 Q0 8 16 -2 L13 8 Q0 14 -13 8 Z" fill="#ffffff" stroke="#7a3b1e" stroke-width="4"/></g>',
+  '<g><ellipse cx="0" cy="5" rx="14" ry="11" fill="#8c3b2e"/><ellipse cx="0" cy="0" rx="8" ry="5" fill="#e56b6f"/></g>'
+];
+
+function karakterSVG(id, k) {
+  const mulut = MULUT.map((m, i) =>
+    `<g class="mulut mulut-${i}" style="display:${i === 0 ? "block" : "none"}">${m}</g>`).join("");
+  const rambut = k.gaya === "keriting"
+    ? `<g class="rambut-atas" fill="${k.rambut}">
+         <circle cx="-46" cy="-52" r="27"/><circle cx="-16" cy="-68" r="30"/>
+         <circle cx="18" cy="-68" r="30"/><circle cx="48" cy="-50" r="26"/>
+         <circle cx="0" cy="-56" r="32"/></g>`
+    : `<path d="M-64 30 A64 64 0 0 1 64 30 L64 8 Q32 -26 0 -26 Q-32 -26 -64 8 Z" fill="${k.rambut}"/>
+       <g class="kepang-kiri"><circle cx="-66" cy="6" r="17" fill="${k.rambut}"/>
+         <circle cx="-72" cy="38" r="15" fill="${k.rambut}"/><circle cx="-74" cy="68" r="13" fill="${k.rambut}"/>
+         <circle cx="-74" cy="86" r="9" fill="${k.aksen}"/></g>
+       <g class="kepang-kanan"><circle cx="66" cy="6" r="17" fill="${k.rambut}"/>
+         <circle cx="72" cy="38" r="15" fill="${k.rambut}"/><circle cx="74" cy="68" r="13" fill="${k.rambut}"/>
+         <circle cx="74" cy="86" r="9" fill="${k.aksen}"/></g>
+       <circle cx="-44" cy="-14" r="10" fill="${k.aksen}"/><circle cx="44" cy="-14" r="10" fill="${k.aksen}"/>`;
+  const badan = k.gaya === "keriting"
+    ? `<path d="M-46 118 L46 118 L52 196 L-52 196 Z" fill="${k.baju}"/>
+       <rect x="-49" y="150" width="98" height="16" fill="${k.aksen}"/>
+       <path d="M-46 196 L-6 196 L-8 238 L-44 238 Z" fill="${k.celana}"/>
+       <path d="M6 196 L46 196 L44 238 L8 238 Z" fill="${k.celana}"/>`
+    : `<path d="M-40 116 L40 116 L66 240 L-66 240 Z" fill="${k.baju}"/>
+       <circle cx="-28" cy="168" r="8" fill="#ffffff" opacity="0.85"/>
+       <circle cx="18" cy="196" r="8" fill="#ffffff" opacity="0.85"/>
+       <circle cx="-6" cy="224" r="8" fill="#ffffff" opacity="0.85"/>
+       <rect x="-44" y="140" width="88" height="13" rx="6" fill="${k.aksen}"/>`;
+  return `
+  <g id="${id}">
+    <ellipse class="bayangan" cx="0" cy="322" rx="74" ry="14" fill="#1e6b2a" opacity="0.35"/>
+    <g class="kaki kaki-kiri"><rect x="-34" y="232" width="24" height="66" rx="11" fill="${k.kulit}"/>
+      <ellipse cx="-24" cy="304" rx="24" ry="12" fill="${k.sepatu}"/></g>
+    <g class="kaki kaki-kanan"><rect x="12" y="232" width="24" height="66" rx="11" fill="${k.kulit}"/>
+      <ellipse cx="24" cy="304" rx="24" ry="12" fill="${k.sepatu}"/></g>
+    <g class="lengan lengan-kiri"><rect x="-76" y="122" width="26" height="92" rx="13" fill="${k.kulit}"/>
+      <rect x="-78" y="116" width="30" height="42" rx="13" fill="${k.baju}"/></g>
+    <g class="lengan lengan-kanan"><rect x="50" y="122" width="26" height="92" rx="13" fill="${k.kulit}"/>
+      <rect x="48" y="116" width="30" height="42" rx="13" fill="${k.baju}"/></g>
+    ${badan}
+    <g class="kepala">
+      <circle cx="-62" cy="42" r="15" fill="${k.kulit}"/><circle cx="62" cy="42" r="15" fill="${k.kulit}"/>
+      <circle cx="0" cy="38" r="64" fill="${k.kulit}"/>
+      ${rambut}
+      <g class="mata mata-kiri"><ellipse cx="-24" cy="34" rx="10" ry="13" fill="#26221f"/>
+        <circle cx="-20" cy="29" r="3.6" fill="#ffffff"/></g>
+      <g class="mata mata-kanan"><ellipse cx="24" cy="34" rx="10" ry="13" fill="#26221f"/>
+        <circle cx="28" cy="29" r="3.6" fill="#ffffff"/></g>
+      <path d="M-36 14 Q-24 7 -12 14" fill="none" stroke="#26221f" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M12 14 Q24 7 36 14" fill="none" stroke="#26221f" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M0 44 q6 8 0 13" fill="none" stroke="#a05a2c" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-42" cy="62" rx="13" ry="8" fill="#ff9d9d" opacity="0.65"/>
+      <ellipse cx="42" cy="62" rx="13" ry="8" fill="#ff9d9d" opacity="0.65"/>
+      <g class="mulut-semua" transform="translate(0 76)">${mulut}</g>
+    </g>
+  </g>`;
+}
+const TOKOH = {
+  bimo: {kulit:"#b06a35", rambut:"#241a14", baju:"#0e9594", aksen:"#ffd93b",
+         celana:"#274690", sepatu:"#e63946", gaya:"keriting"},
+  sari: {kulit:"#c98a54", rambut:"#1d1410", baju:"#d6336c", aksen:"#ffd93b",
+         celana:"#d6336c", sepatu:"#ffb703", gaya:"kepang"}
+};
+document.getElementById("karakter").innerHTML =
+  karakterSVG("bimo", TOKOH.bimo) + karakterSVG("sari", TOKOH.sari);
+
+/* ---------- util ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+function setT(el, tr) { el.setAttribute("transform", tr); }
+const jepit = (v, a, b) => Math.max(a, Math.min(b, v));
+const halus = x => { x = jepit(x, 0, 1); return x * x * (3 - 2 * x); };
+const lerp = (a, b, f) => a + (b - a) * f;
+function jendela(t, a, b, f) { return halus((t - a) / f) * (1 - halus((t - (b - f)) / f)); }
+
+/* Pose kunci pose-to-pose: [t, x, kakiY, skala, jongkok, condong,
+   lenganKiri, lenganKanan, kakiKiri, kakiKanan, kepala, mataNaik]
+   Sudut lengan: 0 = ke bawah; kanan negatif = terangkat ke kanan/atas,
+   kiri positif = terangkat ke kiri/atas. */
+const POSE = {
+  bimo: [
+    [0.0, 150,802,.82,0, 2, 10,-58, 4,-4, 3,0],
+    [3.9, 150,802,.82,0, 3, 14,-72, 4,-4, 5,0],
+    [6.7, 146,802,.82,.14,-7, 26,-40, 14,-12, 2,0],          /* ancang-ancang */
+    [7.3, 138,800,.82,.05,-9, 30,-66, 18,-18, 0,1],         /* mulai lari tarik */
+    [9.27,104,800,.82,.04,-8, 34,-78, 20,-20, -3,2],        /* lepas! */
+    [10.0,108,802,.82,0, 4, -28,-92, 6,-6, -4,3],           /* tangan naik ikut layangan */
+    [13.8,112,802,.82,0, 3, -34,-70, 5,-5, -4,3],           /* tarik-ulur (prosedural) */
+    [16.9,112,802,.82,0, 2, -30,-82, 5,-5, -4,3],
+    [19.1,116,802,.82,0, 3, -36,-64, 5,-5, -2,2],           /* mulai gulung */
+    [22.3,124,802,.82,.06, 6, -40,-58, 6,-6, 6,0],          /* menggulung, lihat ke bawah */
+    [24.9,128,804,.83,.02, 3, 12,-46, 6,-6, 4,0],
+    [26.4,112,814,.85,0, 4, 18,-30, 16,-16, 3,0],           /* jalan bawa layangan */
+    [28.05,90,822,.86,.18,10, 30,-26, 18,-10, 8,-1],        /* turun jongkok */
+    [28.75,94,824,.86,.46,12, 34,-26, 18,-8, 11,-2],       /* bidik: tangan kanan ke kelereng */
+    [29.02,94,824,.86,.48,13, 36,-12, 18,-8, 11,-2],        /* ancang jempol ditarik */
+    [T_SENTIL1,94,822,.86,.42,14, 34,-58, 16,-8, 10,-2],   /* SENTIL kontak */
+    [29.55,96,820,.86,.26,9, 28,-74, 14,-8, 6,0],         /* follow-through */
+    [30.4,96,806,.85,0, 2, 130,-140, 8,-8, -2,1],           /* lompat senang (prosedural) */
+    [31.6,100,812,.85,.08, 3, 20,-30, 6,-6, 4,0],
+    [33.55,102,814,.85,0, 4, 16,-88, 6,-6, 6,0],            /* menunjuk giliran Sari */
+    [36.6,100,818,.85,.28,10, 26,-26, 16,-12, 9,-1],        /* tangan di lutut menonton */
+    [40.2,100,814,.85,.06, 3, 24,-40, 8,-8, 4,0],
+    [40.9,122,806,.85,0, 0, 150,-150, 10,-10, -3,1],        /* final lompat */
+    [43.9,122,812,.85,0, 0, 140,-140, 6,-6, -2,1]
+  ],
+  sari: [
+    [0.0, 385,802,.82,0,-2, 156,-156, 4,-4, -4,2],          /* memegang layangan di atas */
+    [3.9, 385,802,.82,0,-2, 158,-158, 4,-4, -4,2],
+    [6.9, 385,804,.82,.12,-3, 160,-160, 8,-8, -5,3],        /* ancang angkat */
+    [8.6, 385,798,.82,0,-2, 163,-163, 6,-6, -6,3],          /* hitung, layangan naik */
+    [T_LEPAS,385,792,.82,0, 0, 166,-166, 10,-10, -7,3],     /* LEPAS, tangan terbuka */
+    [10.2,382,802,.82,.04, 0, 120,-120, 6,-6, -6,3],
+    [13.9,380,802,.82,0,-2, 60,-60, 5,-5, -6,3],            /* tepuk/seru (prosedural) */
+    [14.3,382,802,.82,0, 5, 18,-112, 5,-5, 6,1],            /* menunjuk pohon */
+    [15.9,382,802,.82,0, 5, 18,-112, 5,-5, 6,1],
+    [16.7,380,802,.82,0,-2, 24,-34, 5,-5, -5,3],
+    [19.2,380,802,.82,0,-3, 64,-30, 5,-5, -3,2],            /* gestur turunkan */
+    [22.2,378,802,.82,0,-2, 20,-24, 5,-5, 2,1],
+    [25.0,376,804,.83,0,-3, 14,-20, 6,-6, 3,0],
+    [26.6,414,814,.85,0,-4, -18,18, -16,16, 3,0],           /* jalan ke arena */
+    [28.05,448,820,.86,.06,-4, -26,26, 8,-8, 7,-1],         /* tangan terkatup menonton */
+    [30.2,448,820,.86,.10,-3, -20,20, 8,-8, 8,-1],
+    [30.7,448,806,.86,0, 0, 145,-145, 10,-10, -3,1],        /* reaksi kena! */
+    [31.9,448,814,.86,.08,-2, 30,-30, 6,-6, 5,0],
+    [33.6,448,816,.86,.14,-6, 20,-24, 10,-8, 8,-1],
+    [36.7,450,822,.86,.30,-12, 16,-34, 18,-14, 10,-2],      /* turun jongkok */
+    [37.05,448,824,.86,.46,-12, 20,-36, 10,-18, 11,-2],     /* bidik tangan kiri */
+    [37.28,448,824,.86,.48,-13, 8,-38, 10,-18, 11,-2],      /* ancang jempol */
+    [T_SENTIL2,448,822,.86,.42,-14, 58,-36, 10,-16, 10,-2], /* SENTIL kontak */
+    [37.85,450,820,.86,.30,-12, 76,-34, 14,-20, 6,0],       /* follow-through */
+    [38.6,448,806,.86,0, 0, 150,-150, 10,-10, -3,1],        /* lompat yeay */
+    [40.2,448,814,.86,.06,-2, 26,-36, 8,-8, 4,0],
+    [40.9,446,806,.86,0, 0, 152,-152, 10,-10, -3,1],
+    [43.9,446,812,.86,0, 0, 142,-142, 6,-6, -2,1]
+  ]
+};
+function poseDi(id, t) {
+  const ks = POSE[id];
+  if (t <= ks[0][0]) return ks[0].slice(1);
+  for (let i = 1; i < ks.length; i++) {
+    if (t <= ks[i][0]) {
+      const a = ks[i-1], b = ks[i];
+      const f = halus((t - a[0]) / (b[0] - a[0]));
+      return a.slice(1).map((v, j) => lerp(v, b[j+1], f));
+    }
+  }
+  return ks[ks.length-1].slice(1);
+}
+/* posisi tangan dunia dari pose (untuk tali/gulungan/kontak kelereng) */
+function tanganDari(p, sisi) {
+  const [x, kakiY, s, jongkok, condong, aL, aR] = p;
+  const sy = s * (1 - jongkok * 0.30);
+  const bahuX = sisi === "kiri" ? -62 : 62;
+  const sudut = (sisi === "kiri" ? aL : aR) * Math.PI / 180;
+  const hx = bahuX - 92 * Math.sin(sudut);
+  const hy = 128 + 92 * Math.cos(sudut);
+  const c = Math.cos(condong * Math.PI / 180), sn = Math.sin(condong * Math.PI / 180);
+  const lx = hx * s, ly = (hy - 316) * sy;
+  return [x + lx * c - ly * sn, kakiY + lx * sn + ly * c];
+}
+
+function barisAktif(t) {
+  return JADWAL.baris.find(b => t >= b.start - 0.05 &&
+                                t <= b.start + b.durasi + 0.15) || null;
+}
+function sedangBicara(t, siapa) {
+  const b = JADWAL.baris.find(x => x.speaker === siapa &&
+    t >= x.start && t <= x.start + x.durasi);
+  if (!b) return null;
+  const kata = (b.kata || []).find(k => t >= k[1] - 0.03 && t <= k[1] + k[2] + 0.05);
+  return kata ? b : null;
+}
+
+const POSE_KINI = {};
+function animasiTokoh(id, t, fase) {
+  const akar = document.getElementById(id);
+  const p = poseDi(id, t);
+  let [x, kakiY, s, jongkok, condong, aL, aR, kL, kR, kepala, mataNaik] = p;
+
+  /* prosedural: lari Bimo saat hitung, jalan saat transisi */
+  const lari = id === "bimo" ? jendela(t, 7.05, 9.55, 0.22) : 0;
+  const jalan = jendela(t, 25.05, 28.0, 0.3);
+  const langkahF = lari * 13 + jalan * 8.5;
+  if (langkahF > 0) {
+    const ayun = Math.sin(t * langkahF + fase) * (lari ? 34 : 24);
+    kL += ayun; kR -= ayun;
+    kakiY -= Math.abs(Math.cos(t * langkahF + fase)) * (lari ? 9 : 5);
+    condong += lari ? -3 : 0;
+    if (!lari) { aL += Math.sin(t * langkahF + fase) * 16;
+                 aR -= Math.sin(t * langkahF + fase) * 16; }
+  }
+  /* tarik-ulur tali Bimo + menggulung */
+  if (id === "bimo") {
+    const tarik = jendela(t, 10.4, 19.0, 0.5);
+    aR += Math.sin(t * 3.4) * 17 * tarik;
+    aL += Math.sin(t * 3.4 + 2.6) * 12 * tarik;
+    const gulung = jendela(t, 19.3, 24.9, 0.4);
+    aR += Math.sin(t * 9.5) * 26 * gulung;
+    aL += Math.cos(t * 9.5) * 10 * gulung;
+  }
+  /* Sari tepuk tangan gembira saat layangan naik */
+  if (id === "sari") {
+    const tepuk = jendela(t, 10.6, 13.8, 0.35);
+    const c = Math.sin(t * 10.5) * 22 * tepuk;
+    aL -= (34 + c) * tepuk; aR += (34 + c) * tepuk;
+  }
+  /* lompat reaksi + final: squash sebelum, stretch saat naik */
+  const lompatJ = Math.max(
+    id === "bimo" ? jendela(t, 30.35, 31.5, 0.18) : jendela(t, 30.6, 31.8, 0.18),
+    id === "sari" ? jendela(t, 38.5, 39.7, 0.18) : 0,
+    jendela(t, 40.85, 43.6, 0.25));
+  let squash = 0;
+  if (lompatJ > 0) {
+    const f = (t * 2.6 + fase) % 1;
+    kakiY -= Math.sin(f * Math.PI) * 30 * lompatJ;
+    squash = Math.cos(f * Math.PI * 2) * 0.10 * lompatJ;
+  }
+  const idle = (lari || jalan || lompatJ) ? 0 : Math.sin(t * 3.6 + fase) * 2.2;
+  kakiY += idle * 0.4;
+  const sy = s * (1 - jongkok * 0.30) * (1 + squash);
+  const sx = s * (1 - squash * 0.7);
+  setT(akar, `translate(${x.toFixed(1)} ${kakiY.toFixed(1)}) rotate(${condong.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 -316)`);
+  POSE_KINI[id] = [x, kakiY, s, jongkok, condong, aL, aR, kL, kR, kepala, mataNaik];
+
+  const bicara = sedangBicara(t, id);
+  const angguk = bicara ? Math.sin(t * 7 + fase) * 2.2 : Math.sin(t * 2.1 + fase) * 1.2;
+  setT($(".kepala", akar), `rotate(${(kepala + angguk).toFixed(2)} 0 96) translate(0 ${(-mataNaik * 2).toFixed(1)})`);
+
+  const siklus = (t + fase) % 2.9;
+  const mataY = siklus < 0.13 ? 0.12 : 1;
+  for (const sisi of ["kiri", "kanan"]) {
+    const cx = sisi === "kiri" ? -24 : 24;
+    setT($(`.mata-${sisi}`, akar),
+      `translate(${cx} ${34 - mataNaik * 3.2}) scale(1 ${mataY}) translate(${-cx} -34)`);
+  }
+  let bentuk = 0;
+  if (bicara) {
+    const pola = [2, 3, 1, 4, 2, 5, 3, 7, 2, 6, 3, 1];
+    bentuk = pola[Math.floor(t / 0.115) % pola.length];
+  }
+  akar.querySelectorAll(".mulut").forEach((m, i) => {
+    m.style.display = i === bentuk ? "block" : "none";
+  });
+
+  setT($(".lengan-kiri", akar), `rotate(${aL.toFixed(2)} -62 128)`);
+  setT($(".lengan-kanan", akar), `rotate(${aR.toFixed(2)} 62 128)`);
+  setT($(".kaki-kiri", akar), `rotate(${kL.toFixed(2)} -22 238)`);
+  setT($(".kaki-kanan", akar), `rotate(${kR.toFixed(2)} 24 238)`);
+  /* follow-through rambut: kepang Sari berayun telat, keriting Bimo memantul */
+  const goyang = Math.sin(t * 5.2 + fase - 0.9) * (3 + lari * 9 + jalan * 6 + lompatJ * 7);
+  const kepL = $(".kepang-kiri", akar), kepR = $(".kepang-kanan", akar);
+  if (kepL) setT(kepL, `rotate(${goyang.toFixed(2)} -64 0)`);
+  if (kepR) setT(kepR, `rotate(${(-goyang).toFixed(2)} 64 0)`);
+  const ram = $(".rambut-atas", akar);
+  if (ram) setT(ram, `translate(0 ${(Math.sin(t * 6.4 + fase - 0.7) * (1.5 + lari * 3 + lompatJ * 3)).toFixed(2)})`);
+}
+
+/* ---------- layangan ---------- */
+function posisiLayangan(t) {
+  const sari = POSE_KINI.sari, bimo = POSE_KINI.bimo;
+  if (t < T_LEPAS) {
+    const angkat = halus((t - 6.9) / 2.2);
+    const ancang = Math.sin(jepit((t - 8.55) / 0.72, 0, 1) * Math.PI) * -14;
+    return {x: sari[0] + Math.sin(t * 2.2) * 4,
+            y: lerp(458, 414, angkat) + ancang + Math.sin(t * 3.1) * 3,
+            rot: Math.sin(t * 2.4) * 5, skala: 1, tegang: 0.25};
+  }
+  if (t < 11.6) { /* naik melengkung sesudah lepas */
+    const f = halus((t - T_LEPAS) / 2.33);
+    return {x: lerp(385, 352, f) + Math.sin(t * 2.6) * 10 * f,
+            y: lerp(414, 198, Math.pow(f, 0.8)),
+            rot: Math.sin(t * 3.2) * 13, skala: lerp(1, 0.86, f), tegang: 0.9};
+  }
+  if (t < 19.15) { /* menari kena angin, menjauhi pohon di kanan */
+    return {x: 348 + Math.sin(t * 0.85) * 34 + Math.sin(t * 2.3) * 7,
+            y: 196 + Math.cos(t * 1.15) * 26,
+            rot: Math.sin(t * 1.9) * 14, skala: 0.86, tegang: 1};
+  }
+  if (t < 22.35) { /* turun pelan, mendarat aman di rumput tengah */
+    const f = halus((t - 19.15) / 3.2);
+    const pantul = t > 21.9 ? Math.abs(Math.sin((t - 21.9) * 9)) * 7 * (1 - (t - 21.9) / 0.45) : 0;
+    return {x: lerp(348, 302, f) + Math.sin(t * 2.0) * 12 * (1 - f),
+            y: lerp(196, 726, Math.pow(f, 1.25)) - pantul,
+            rot: lerp(8, 24, f), skala: lerp(0.86, 0.92, f), tegang: lerp(1, 0.3, f)};
+  }
+  if (t < 25.05) { /* digulung mendekat ke Bimo */
+    const f = halus((t - 22.35) / 2.7);
+    return {x: lerp(302, bimo[0] + 78, f), y: lerp(726, 738, f),
+            rot: lerp(24, 32, f), skala: 0.92, tegang: 0.18};
+  }
+  if (t < 27.25) { /* dibawa Bimo jalan, lalu diletakkan di kiri */
+    const f = halus((t - 25.05) / 2.2);
+    return {x: lerp(bimo[0] + 78, 46, f), y: 736 + Math.abs(Math.sin(t * 8.5)) * -6 * (1 - f),
+            rot: lerp(32, 38, f), skala: lerp(0.92, 0.8, f), tegang: 0.12};
+  }
+  return {x: 46, y: 738, rot: 38, skala: 0.8, tegang: 0};
+}
+
+/* ---------- kelereng: fisika Matter.js precompute ---------- */
+const WARNA_KELERENG = ["#e63946", "#2470c9", "#2e9e4f", "#ffb703", "#7b4bb7"];
+const TARGET_AWAL = [[-8,0],[24,-26],[-34,30],[20,34],[-16,-44]];
+const PENEMBAK = [
+  {t: T_SENTIL1, dari: [-132, 6], vel: [10, -0.45], warna: "#ffffff"},
+  {t: T_SENTIL2, dari: [132, -8], vel: null, warna: "#ffd93b"} /* vel dihitung bidik biru */
+];
+function simulasiKelereng(targets, penembak, vel, detik) {
+  const e = Matter.Engine.create();
+  e.gravity.x = 0; e.gravity.y = 0;
+  const buat = (p, r) => Matter.Bodies.circle(p[0], p[1], r,
+    {restitution: 0.85, friction: 0.02, frictionAir: 0.035});
+  const bs = targets.map(p => buat(p, 11));
+  const s = buat(penembak, 12);
+  Matter.Composite.add(e.world, [...bs, s]);
+  Matter.Body.setVelocity(s, {x: vel[0], y: vel[1]});
+  const langkah = Math.round(detik * 60), rekam = [];
+  for (let i = 0; i <= langkah; i++) {
+    rekam.push([...bs, s].map(b => [b.position.x, b.position.y]));
+    Matter.Engine.update(e, 1000 / 60);
+  }
+  return rekam;
+}
+const SIM1 = simulasiKelereng(TARGET_AWAL, PENEMBAK[0].dari, PENEMBAK[0].vel, 9);
+const targetAkhir1 = SIM1[SIM1.length - 1].slice(0, 5);
+const biru = targetAkhir1[1];
+const arah2 = [biru[0] - PENEMBAK[1].dari[0], biru[1] - PENEMBAK[1].dari[1]];
+const panjang2 = Math.hypot(arah2[0], arah2[1]);
+PENEMBAK[1].vel = [arah2[0] / panjang2 * 11, arah2[1] / panjang2 * 11];
+const SIM2 = simulasiKelereng(targetAkhir1, PENEMBAK[1].dari, PENEMBAK[1].vel, 7);
+function posisiSim(sim, dt) {
+  const f = jepit(dt * 60, 0, sim.length - 1.001);
+  const i = Math.floor(f), sisa = f - i;
+  return sim[i].map((p, j) => [lerp(p[0], sim[i+1][j][0], sisa),
+                               lerp(p[1], sim[i+1][j][1], sisa)]);
+}
+const kelerengEl = [];
+{
+  const wadah = document.getElementById("kelereng");
+  const buatEl = warna => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.innerHTML = `<ellipse cx="2" cy="10" rx="11" ry="4" fill="#1e6b2a" opacity="0.35"/>
+      <circle r="11.5" fill="${warna}" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+      <path d="M-11 2 Q0 -6 11 2 Q0 8 -11 2" fill="#ffffff" opacity="0.55"/>
+      <circle cx="-4" cy="-5" r="3.4" fill="#ffffff" opacity="0.9"/>`;
+    wadah.appendChild(g);
+    return g;
+  };
+  WARNA_KELERENG.forEach(w => kelerengEl.push(buatEl(w)));
+  kelerengEl.push(buatEl(PENEMBAK[0].warna));
+  kelerengEl.push(buatEl(PENEMBAK[1].warna));
+}
+function gambarKelereng(t) {
+  const muncul = halus((t - 24.7) / 0.7);
+  document.getElementById("arena-kelereng").setAttribute("opacity", muncul.toFixed(2));
+  let target, p1, p2;
+  if (t < T_SENTIL1) {
+    target = TARGET_AWAL;
+    /* penembak 1: di tangan Bimo, lalu diletakkan di titik bidik */
+    const letak = halus((t - 28.15) / 0.55);
+    const tangan = tanganDari(POSE_KINI.bimo, "kanan");
+    p1 = [lerp((tangan[0] - 270), PENEMBAK[0].dari[0], letak),
+          lerp((tangan[1] - 792) / 0.31, PENEMBAK[0].dari[1], letak)];
+    p2 = null;
+  } else if (t < T_SENTIL2) {
+    const pos = posisiSim(SIM1, t - T_SENTIL1);
+    target = pos.slice(0, 5); p1 = pos[5];
+    const letak = halus((t - 36.75) / 0.5);
+    const tangan = tanganDari(POSE_KINI.sari, "kiri");
+    p2 = [lerp((tangan[0] - 270), PENEMBAK[1].dari[0], letak),
+          lerp((tangan[1] - 792) / 0.31, PENEMBAK[1].dari[1], letak)];
+    if (t < 35.4) p2 = null;
+  } else {
+    const pos = posisiSim(SIM2, t - T_SENTIL2);
+    target = pos.slice(0, 5); p2 = pos[5];
+    p1 = SIM1[SIM1.length - 1][5];
+  }
+  const semua = [...target, p1, p2];
+  semua.forEach((p, i) => {
+    const el = kelerengEl[i];
+    if (!p || muncul <= 0) { el.setAttribute("opacity", "0"); return; }
+    const sx = 270 + p[0], sy = 792 + p[1] * 0.31;
+    const skala = (0.92 + p[1] / 420) * (i >= 5 ? 1.05 : 1);
+    el.setAttribute("opacity", muncul.toFixed(2));
+    setT(el, `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${skala.toFixed(3)})`);
+  });
+}
+
+/* daun tertiup angin saat layangan terbang */
+const daunEl = [];
+{
+  const wadah = document.getElementById("daun-angin");
+  for (let i = 0; i < 9; i++) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    el.setAttribute("rx", "7"); el.setAttribute("ry", "3.5");
+    wadah.appendChild(el); daunEl.push(el);
+  }
+}
+
+function bungkusTeks(teks, maks) {
+  const kata = teks.split(" "), baris = [];
+  let kini = "";
+  for (const k of kata) {
+    if ((kini + " " + k).trim().length > maks && kini) { baris.push(kini); kini = k; }
+    else kini = (kini + " " + k).trim();
+  }
+  if (kini) baris.push(kini);
+  return baris.slice(0, 2);
+}
+
+function seek(t) {
+  animasiTokoh("bimo", t, 0);
+  animasiTokoh("sari", t, 1.7);
+  const angin = 1 - halus((t - 18.6) / 2.2); /* reda menjelang turun */
+  setT($("#awan1"), `translate(${(Math.sin(t * 0.24) * 16 + t * 2.2 * angin).toFixed(1)} 0)`);
+  setT($("#awan2"), `translate(${(Math.sin(t * 0.19 + 2) * 13 + t * 1.6 * angin).toFixed(1)} 0)`);
+  setT($("#matahari"), `rotate(${(t * 4).toFixed(1)} 468 96)`);
+  setT($("#daun-pohon"), `rotate(${(Math.sin(t * 2.6) * 2.4 * angin).toFixed(2)} 494 620)`);
+  setT($("#rumput-tuft"), `skewX(${(Math.sin(t * 3.4) * 4.5 * angin).toFixed(2)})`);
+  daunEl.forEach((el, i) => {
+    const siklus = ((t * (0.16 + i * 0.013) + i * 0.37) % 1.25);
+    const x = -30 + siklus * 500, y = 300 + (i * 53) % 330 + Math.sin(t * 3 + i * 2) * 18;
+    el.setAttribute("opacity", (angin * 0.55).toFixed(2));
+    setT(el, `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(t * 140 + i * 60) % 360})`);
+  });
+
+  /* layangan + tali melengkung dari tangan Bimo */
+  const lay = posisiLayangan(t);
+  setT($("#layangan-badan"),
+    `translate(${lay.x.toFixed(1)} ${lay.y.toFixed(1)}) rotate(${lay.rot.toFixed(1)}) scale(${lay.skala})`);
+  const ekor = $("#ekor-layangan");
+  const goyangEkor = Math.sin(t * 4.2) * (4 + angin * 9);
+  ekor.setAttribute("d",
+    `M0 66 q${14 + goyangEkor} 26 ${-4 + goyangEkor} 44 q${-16 - goyangEkor} 16 ${2 + goyangEkor} 34`);
+  const tanganBimo = tanganDari(POSE_KINI.bimo, "kanan");
+  const gul = $("#gulungan");
+  if (t < 27.25) {
+    setT(gul, `translate(${tanganBimo[0].toFixed(1)} ${tanganBimo[1].toFixed(1)}) rotate(${((t * (t > 19.3 && t < 24.9 ? 260 : 40)) % 360).toFixed(0)})`);
+    gul.setAttribute("opacity", "1");
+  } else {
+    setT(gul, `translate(104 756) rotate(24)`);
+  }
+  const titikTali = t < 27.25 ? tanganBimo : [104, 748];
+  const ujungLayangan = [lay.x, lay.y + 30 * lay.skala];
+  const jarak = Math.hypot(ujungLayangan[0] - titikTali[0], ujungLayangan[1] - titikTali[1]);
+  const kendur = (1 - lay.tegang) * Math.min(90, jarak * 0.28) + 6;
+  const cx = (titikTali[0] + ujungLayangan[0]) / 2 + Math.sin(t * 2.8) * 7 * angin;
+  const cy = (titikTali[1] + ujungLayangan[1]) / 2 + kendur;
+  const d = `M${titikTali[0].toFixed(1)} ${titikTali[1].toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ujungLayangan[0].toFixed(1)} ${ujungLayangan[1].toFixed(1)}`;
+  $("#tali").setAttribute("d", d);
+  $("#tali-bayang").setAttribute("d", d);
+
+  gambarKelereng(t);
+
+  const aktif = barisAktif(t);
+  const sub = $("#subtitle");
+  if (aktif) {
+    sub.setAttribute("opacity", "1");
+    const nama = $("#sub-nama");
+    nama.textContent = aktif.speaker === "bimo" ? "Bimo" : "Sari";
+    nama.setAttribute("fill", aktif.speaker === "bimo" ? "#7bf1d3" : "#ffb3d1");
+    const potong = bungkusTeks(aktif.text, 32);
+    const teks = $("#sub-teks");
+    teks.innerHTML = potong.map((p, i) =>
+      `<tspan x="54" dy="${i === 0 ? 0 : 30}">${p}</tspan>`).join("");
+    teks.setAttribute("y", potong.length > 1 ? 918 : 930);
+    nama.setAttribute("y", potong.length > 1 ? 890 : 898);
+  } else {
+    sub.setAttribute("opacity", "0");
+  }
+}
+
+const tAwal = parseFloat(new URLSearchParams(location.search).get("t") || "0");
+seek(tAwal);
+window.kartunSeek = seek;
+</script>
+</body>
+</html>

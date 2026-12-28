@@ -1,0 +1,61 @@
+name: driving_conditions_check
+title: Driving Conditions Check
+description: Answer weather, flooding and route questions for a driver at the exact place or route segment named, with confirmed reports separated from no report and prone spots, rain chances stated without false reassurance, and current place kept apart from destination.
+category: Travel and local plans
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:9cc99a71-122c-44e7-9650-95ffd9058bdf
+  - message:982a42ba-9e8d-4dcd-aa14-21b555f40c57
+  - message:b2851d6a-c7a6-4100-9da6-8bbadb61af3a
+  - message:6987ea8a-7cc6-4d21-9267-252af19efa9a
+  - message:01a26f79-2b3a-7f71-b4d7-6b4efb49e6e2
+  - message:01a26f79-8f40-7aac-bacc-111954c37d88
+  - message:e87c2bec-19b2-4ad6-acf5-e45eb7f0e1ac
+  - message:2a67e06e-da8e-48d4-a12f-fd29c3526aec
+  - message:f28cfd1d-2da9-407c-8d56-6477ece396eb
+  - message:assistant-msg-c3758454-f02d-4ef7-ba0c-7cf06fa562ed
+  - message:assistant-msg-9773700a-3c57-4d5f-85d2-6da82d26280a
+  - message:61861321-12aa-4f23-9174-4dad8cf031c3
+  - message:cc3676c2-543f-4509-a7ee-770edff8240c
+  - message:01a28227-55b4-782f-bb7f-403bc1a250eb
+  - message:01a28228-2704-7e8a-aecf-56b8969ff8f5
+  - message:01a28225-789f-7a3e-99f4-cd04b520cdeb
+  - message:01a28227-65f2-744a-b06a-dd08cc168fd9
+  - message:assistant-msg-a4c35ed9-9d82-63db-c7c3-766a2103383e
+  - message:assistant-msg-d29bcb92-c1f9-13fb-f6af-71066c385f42
+  - message:assistant-msg-252635e6-9516-d0a8-7688-957cb134c3b5
+  - message:assistant-msg-b195b07d-600c-43c8-e96d-634948564c33
+  - message:01a2917e-feaf-7aef-9d55-3fae6fb729d1
+  - message:01a29181-b831-74ce-b5a6-d26ccf0d5b15
+  - message:01a291ff-692e-7a5f-a364-7958186c3d05
+  - message:02f6bfdf-19cd-4b4b-806f-62f792c02348
+  - message:38b5a63a-93fd-49b8-b16f-b2e50acca4f4
+  - message:01a29661-e938-7086-ae1f-847206cab085
+  - message:assistant-msg-01a29662-0a2f-74db-81f9-d50c32026b96
+  - message:792ab9ae-a29c-41bd-8d96-2ecd31949024
+  - message:assistant-msg-01a297d1-df3f-772a-971a-13eee0b8f097
+  - message:a09d2c75-21ed-4f05-8f41-56efb29aac51
+  - message:4704ad4b-0c8f-4122-bd2e-c03308c340c8
+  - message:67fe63cf-134f-491d-a11f-bdf7b3218233
+  - message:e82597a6-2c69-4535-a685-cdefcddd6c51
+  - message:assistant-msg-8dde8f38-4ad3-4df2-9932-032817e357a0
+  - message:555490a4-85a7-4744-9dfe-ce3ca9253c87
+  - message:assistant-msg-ae58357d-bbf4-4b88-8fed-24122e6950e5
+  - message:2e911f2b-f365-4598-9054-11e9c4dda318
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install weather, flood and route answers, the reply leads with the exact place or route segment named, separates confirmed reports from no report and historically prone spots, gives depth only when a source reports it, and routes for the vehicle in context with no toll roads for a motorbike. There is no repeat of a regional list that forces the user to re-ask where, how deep or which part, no low rain chance phrased as no rain when thunder is present, no conflation of current place and destination weather, no unfamiliar flooded area named without a landmark and its relation to the route, and no day of repeated forecast reversals answered with fresh hour by hour certainty instead of one gear ready rule. A whole region or whole week question is answered at that scope, an official warning is kept apart from general forecast percentages, and the plain conclusion with one gear rule leads before percentages. The latest official release is rechecked before an earlier warning level is repeated, conflicting or downgraded releases are named as such, a station reading is never presented as the user's exact spot, and heavy rain is never stated as fact from a label and percentages alone, a start hour and chance question leads with not certain yet, and a certainty conclusion drawn from a percentage is corrected in the user's own terms instead of agreed with.
+    window_days: 14
+  needs_review: false
+  rationale: The same answer shape failed repeatedly on 2026-12-13. A Bekasi flooding question in message:f28cfd1d-2da9-407c-8d56-6477ece396eb drew a vague area answer, the Kelapa Gading and Pasar Inpres route was asked three ways in messages e87c2bec-19b2-4ad6-acf5-e45eb7f0e1ac and 2a67e06e-da8e-48d4-a12f-fd29c3526aec before a segment answer, and the evening flood exchange forced repeated re-asks about where in messages 982a42ba-9e8d-4dcd-aa14-21b555f40c57, b2851d6a-c7a6-4100-9da6-8bbadb61af3a and 6987ea8a-7cc6-4d21-9267-252af19efa9a, then depth in message:01a26f79-2b3a-7f71-b4d7-6b4efb49e6e2 and which part of Tebet in message:01a26f79-8f40-7aac-bacc-111954c37d88, with the absence of a Tebet depth or street in reports admitted only after pressing. Skill search found no weather, flood or daily driving skill, and the closest system skill trip_transport covers travel booking rather than live driving conditions, so a narrow managed skill fills a real gap. Counter-evidence is preserved in the method itself, since the proactive Bekasi and Kelapa Gading forecast corrections that day were done well and the skill keeps time-windowed forecasts and proactive correction. Other surfaces support no further change. Cron runs had zero failures, TikTok Bagian 13 to 15 published one by one with verification, the song_voice_conversion_preflight skill installed 2026-12-13 is still inside its 21 day measurement window so it is not re-proposed for the DDSP-SVC ETA chasing, the APK clone failure was a single cancelled incident the user ordered deleted, the deterministic handoff suppression hypotheses concern internal objective cadence outside skill and connector docs, and the terminal tool failures are diffuse exec, login and browser failures plus expected region-blocked media.generate_video refusals with no single documentable mechanism.
+  update_2026_12_18: Post-install evidence on 2026-12-17 showed new gaps in the same skill. A 20 to 30 percent chance with thunder already present was phrased as maybe drizzle in messages assistant-msg-c3758454-f02d-4ef7-ba0c-7cf06fa562ed and assistant-msg-9773700a-3c57-4d5f-85d2-6da82d26280a, heavy rain then fell where the user was, and she said she had thought it would not rain and was confused in messages 61861321-12aa-4f23-9174-4dad8cf031c3 and cc3676c2-543f-4509-a7ee-770edff8240c. She also had to separate heavy rain at her current location from intensity at her destination herself. A flooded area named in a map drew repeated where, landmark and direction questions starting at message 01a28227-55b4-782f-bb7f-403bc1a250eb through message 01a28228-2704-7e8a-aecf-56b8969ff8f5. A slow cause check drew repeated holding lines until she said it is usually fast in message 01a28225-789f-7a3e-99f4-cd04b520cdeb. Same name place separation worked that morning and is now codified. Other work was healthy, including one by one verified TikTok parts 21 to 25, and the single browser cooldown failure carries no documentable method.
+  update_2026_12_19: "On 2026-12-18 three proactive corrections in one day each reversed the rain timing given earlier that day, in messages assistant-msg-a4c35ed9-9d82-63db-c7c3-766a2103383e, assistant-msg-d29bcb92-c1f9-13fb-f6af-71066c385f42 and assistant-msg-252635e6-9516-d0a8-7688-957cb134c3b5, and the pattern repeated on 2026-12-19. The 2026-12-19 afternoon correction in message assistant-msg-b195b07d-600c-43c8-e96d-634948564c33 already used the better shape, saying the forecast had changed again, not to hold the hour as certain, and giving one gear ready rule. That shape is now codified, and proactive corrections are limited to shifts that change the gear, timing or go or wait decision."
+  update_2026_12_20: "On 2026-12-20 a whole week, whole region day off question was answered for one city until the user corrected the scope in message 01a2917e-feaf-7aef-9d55-3fae6fb729d1, then general forecast timing was mixed with official status levels until she asked for the official warning only, Monday to Sunday, in message 01a29181-b831-74ce-b5a6-d26ccf0d5b15. Percentage first voice answers left her saying she was confused in message 01a291ff-692e-7a5f-a364-7958186c3d05 and asking for the conclusion in message 02f6bfdf-19cd-4b4b-806f-62f792c02348, and a destination answer had to be corrected to the road toward it in message 38b5a63a-93fd-49b8-b16f-b2e50acca4f4. Scope, official versus general, conclusion first and road toward destination rules are now codified. Healthy counter-evidence that day included material proactive rain corrections during the evening watch and a route answer that excluded toll roads."
+  update_2026_12_21: "On 2026-12-21 the previous day highest warning level was repeated in the morning and the day was defended as heavy rain, until the user asked about the level in message 01a29661-e938-7086-ae1f-847206cab085 and the newer release showed lower levels in message assistant-msg-01a29662-0a2f-74db-81f9-d50c32026b96. In the afternoon a city station light rain reading was told as rain at the user's exact spot, named from phone location, in message assistant-msg-01a297d1-df3f-772a-971a-13eee0b8f097, while she stood dry in message a09d2c75-21ed-4f05-8f41-56efb29aac51. She asked for the mistake not to be repeated in message 4704ad4b-0c8f-4122-bd2e-c03308c340c8 and named the heavy rain miss in message 67fe63cf-134f-491d-a11f-bdf7b3218233. The station rule added in chat that day is kept in generic form, and label freshness, conflicting releases and intensity certainty rules are now codified. Healthy counter-evidence included the corrected three way separation later that afternoon and a flood check that separated confirmed water from an active warning."
+  update_2026_12_27: "On 2026-12-26 percentages were heard as certainty twice. A low chance answer drew the conclusion in message e82597a6-2c69-4535-a685-cdefcddd6c51 that there would be no rain that day, and the reply in message assistant-msg-8dde8f38-4ad3-4df2-9932-032817e357a0 agreed instead of separating no rain now from the rest of the day. That night she asked in message 555490a4-85a7-4744-9dfe-ce3ca9253c87 what hour the midday rain starts and what the chance is, the answer in message assistant-msg-ae58357d-bbf4-4b88-8fed-24122e6950e5 gave a rising window and percentage without leading with not certain, and she concluded in message 2e911f2b-f365-4598-9054-11e9c4dda318 that it would rain at nine. Uncertainty first on start hour questions and correcting a certainty conclusion in her own terms are now codified. Healthy counter evidence kept includes the confirmed versus label versus percentage separation in the longer text answers that day and the official warning kept apart when asked."
+  review_after: 2027-01-04T15:55:00.000000+00:00
+  reviewed_at: 2026-12-14T03:40:28.319861+00:00
+  run_id: sirun_e772e63dbd1e415f9ba1d240b76dd0d8

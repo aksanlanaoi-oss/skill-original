@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Satu-Take — komposisi vertikal contoh</title>
+<!--
+  Template orisinal skill satu-take (karya asisten untuk pengguna, boleh komersial).
+  Semua tampilan adalah fungsi murni dari waktu t (detik).
+  Render satu frame: buka file ini dengan ?t=2.5
+  Render video:      python3 ../scripts/render.py komposisi-vertikal.html keluar.mp4
+  Panggung dirancang 1080x1920 dan diskalakan mengikuti jendela.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #10131f; }
+  body { font-family: "DejaVu Sans", "Noto Sans", sans-serif; }
+  #panggung {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px;
+    transform-origin: center center;
+    overflow: hidden;
+  }
+  #latar { position: absolute; inset: 0; }
+  #jangkar {
+    position: absolute; left: 0; top: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-weight: 700; text-align: center;
+    will-change: transform, border-radius, background-color;
+  }
+  .teks {
+    position: absolute; left: 90px; width: 900px;
+    text-align: center; color: #ffffff; font-weight: 700;
+    line-height: 1.25; text-shadow: 0 4px 24px rgba(0,0,0,.45);
+  }
+  #teks1 { top: 330px; font-size: 84px; }
+  #teks2 { top: 300px; font-size: 84px; }
+  #teks3 { top: 1080px; font-size: 92px; }
+  #kecil {
+    position: absolute; left: 90px; width: 900px; top: 1260px;
+    text-align: center; color: rgba(255,255,255,.85); font-size: 44px;
+  }
+</style>
+</head>
+<body>
+<div id="panggung">
+  <div id="latar"></div>
+  <div id="jangkar"><span id="jangkar-teks"></span></div>
+  <div class="teks" id="teks1">Satu elemen.</div>
+  <div class="teks" id="teks2">Berubah,<br>bukan diganti.</div>
+  <div class="teks" id="teks3">Satu tarikan napas.</div>
+  <div id="kecil">contoh template satu-take</div>
+</div>
+<script>
+"use strict";
+/* Durasi total contoh: 6 detik, 3 bagian.
+   Bagian 1 (0-2s): lingkaran kecil coral di bawah tengah.
+   Bagian 2 (2-4s): membesar jadi kartu teal di tengah, ada tulisan.
+   Bagian 3 (4-6s): menyusut jadi lencana emas di atas, tanda centang. */
+var DURASI = 6;
+
+/* Keadaan kunci jangkar: waktu, pusat x/y, lebar, tinggi,
+   radius sudut (px), warna [r,g,b], putaran derajat, ukuran huruf. */
+var KUNCI = [
+  { t: 0.0, x: 540, y: 1420, w: 240, h: 240, r: 120, c: [255, 107, 107], rot: 0,   huruf: 0,   label: "" },
+  { t: 1.6, x: 540, y: 1330, w: 270, h: 270, r: 135, c: [255, 107, 107], rot: 0,   huruf: 0,   label: "" },
+  { t: 3.0, x: 540, y: 920,  w: 760, h: 520, r: 56,  c: [20, 160, 150],  rot: -3,  huruf: 96,  label: "KARTU" },
+  { t: 4.2, x: 540, y: 900,  w: 760, h: 520, r: 56,  c: [20, 160, 150],  rot: 0,   huruf: 96,  label: "KARTU" },
+  { t: 5.2, x: 540, y: 640,  w: 340, h: 340, r: 170, c: [245, 176, 65],  rot: 0,   huruf: 170, label: "✓" },
+  { t: 6.0, x: 540, y: 640,  w: 340, h: 340, r: 170, c: [245, 176, 65],  rot: 0,   huruf: 170, label: "✓" }
+];
+
+/* Warna latar atas/bawah per waktu, ikut berubah pelan mengikuti jangkar. */
+var LATAR = [
+  { t: 0.0, atas: [24, 28, 52],  bawah: [52, 30, 58] },
+  { t: 3.0, atas: [10, 42, 54],  bawah: [16, 58, 66] },
+  { t: 6.0, atas: [34, 30, 62],  bawah: [74, 48, 30] }
+];
+
+function jepit(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function campur(a, b, u) { return a + (b - a) * u; }
+function halus(u) { u = jepit(u, 0, 1); return u * u * (3 - 2 * u); }
+function campurWarna(a, b, u) {
+  return "rgb(" + Math.round(campur(a[0], b[0], u)) + "," +
+                  Math.round(campur(a[1], b[1], u)) + "," +
+                  Math.round(campur(a[2], b[2], u)) + ")";
+}
+/* Ambil keadaan terinterpolasi dari daftar kunci pada waktu t. */
+function keadaan(daftar, t) {
+  if (t <= daftar[0].t) return { a: daftar[0], b: daftar[0], u: 0 };
+  for (var i = 1; i < daftar.length; i++) {
+    if (t <= daftar[i].t) {
+      var a = daftar[i - 1], b = daftar[i];
+      return { a: a, b: b, u: halus((t - a.t) / (b.t - a.t)) };
+    }
+  }
+  var akhir = daftar[daftar.length - 1];
+  return { a: akhir, b: akhir, u: 0 };
+}
+/* Opasitas teks: muncul halus, diam, lalu hilang halus. */
+function opasitas(t, masuk, diamSampai, keluar) {
+  if (t < masuk || t > keluar) return 0;
+  if (t < masuk + 0.4) return halus((t - masuk) / 0.4);
+  if (t > diamSampai) return 1 - halus((t - diamSampai) / (keluar - diamSampai));
+  return 1;
+}
+
+var el = {};
+["panggung", "latar", "jangkar", "jangkar-teks", "teks1", "teks2", "teks3", "kecil"]
+  .forEach(function (id) { el[id] = document.getElementById(id); });
+
+function satuTakeSeek(t) {
+  t = jepit(t, 0, DURASI);
+  var skala = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+  el.panggung.style.transform =
+    "translate(-50%,-50%) scale(" + skala + ")";
+
+  var L = keadaan(LATAR, t);
+  el.latar.style.background = "linear-gradient(180deg," +
+    campurWarna(L.a.atas, L.b.atas, L.u) + "," +
+    campurWarna(L.a.bawah, L.b.bawah, L.u) + ")";
+
+  var K = keadaan(KUNCI, t), a = K.a, b = K.b, u = K.u;
+  var w = campur(a.w, b.w, u), h = campur(a.h, b.h, u);
+  var x = campur(a.x, b.x, u), y = campur(a.y, b.y, u);
+  var j = el.jangkar;
+  j.style.width = w + "px";
+  j.style.height = h + "px";
+  j.style.borderRadius = campur(a.r, b.r, u) + "px";
+  j.style.backgroundColor = campurWarna(a.c, b.c, u);
+  j.style.transform = "translate(" + (x - w / 2) + "px," + (y - h / 2) +
+    "px) rotate(" + campur(a.rot, b.rot, u) + "deg)";
+  j.style.boxShadow = "0 30px 80px rgba(0,0,0,.35)";
+  var huruf = campur(a.huruf, b.huruf, u);
+  el["jangkar-teks"].style.fontSize = Math.max(huruf, 1) + "px";
+  el["jangkar-teks"].style.opacity = huruf > 8 ? Math.min(1, huruf / 60) : 0;
+  el["jangkar-teks"].textContent = u < 0.5 ? a.label : b.label;
+
+  el.teks1.style.opacity = opasitas(t, 0.2, 1.5, 2.1);
+  el.teks2.style.opacity = opasitas(t, 2.5, 3.9, 4.5);
+  el.teks3.style.opacity = opasitas(t, 4.9, 6.0, 6.0);
+  el.kecil.style.opacity = opasitas(t, 5.1, 6.0, 6.0) * 0.9;
+}
+window.satuTakeSeek = satuTakeSeek;
+window.SATU_TAKE_DURASI = DURASI;
+
+/* Frame tunggal lewat ?t=detik; tanpa parameter, putar untuk pratinjau. */
+var param = new URLSearchParams(location.search).get("t");
+if (param !== null) {
+  satuTakeSeek(parseFloat(param) || 0);
+} else {
+  var mulai = performance.now();
+  (function putar(sekarang) {
+    satuTakeSeek(((sekarang - mulai) / 1000) % DURASI);
+    requestAnimationFrame(putar);
+  })(mulai);
+}
+</script>
+</body>
+</html>

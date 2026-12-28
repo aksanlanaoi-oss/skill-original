@@ -1,0 +1,9 @@
+{
+ "name": "pengusaha-lokal",
+ "version": "1.0.0",
+ "private": true,
+ "license": "MIT",
+ "scripts": {
+  "validasi": "node scripts/validasi_input.js examples/contoh-input.json"
+ }
+}

@@ -1,0 +1,5 @@
+name: self_learning
+title: Self-Learning Loop
+description: "Autonomous self-learning loop adapted from Arry8/openclaw-edge (GitHub): auto-capture memories, create skills from experience, extract lessons from mistakes, guard against memory bloat. Installed 2026-12-20 at pengguna's request."
+category: Work and knowledge
+include_in_prompt: true

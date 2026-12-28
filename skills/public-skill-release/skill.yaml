@@ -1,0 +1,24 @@
+name: public_skill_release
+title: Public Skill Release
+description: Generalize a skill built for one user into a public release anyone can install, with personal references removed, validator and secret scan passed, and the published repository verified.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:d54faf96-56fd-846d-9faf-52d72bdc1c8f
+  - message:744c393a-2a1f-8a25-81b6-9fc3927c05f9
+  - message:63a669cf-99a0-8a5a-9484-40291b2e68ee
+  - message:dc8c4da6-7705-8343-b84e-98284d8758da
+  - message:275ecd12-1069-8716-b958-b2c2ef1cb893
+  - message:63fd6def-6a70-899e-ba5f-a1c79e141381
+  - message:6d50990a-4682-8aff-87d9-63f055800968
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install public skill releases, the published copy carries no personal names, account names, phone numbers, local paths, private links or one person pilot examples, its scripts assume no single assistant product or machine, install steps cover Claude Code and a plain clone route, and the validator, secret scan and generic example test pass before upload. The repository is verified public with a readable README before the link is reported, benefit claims stay labeled unproven until real use proves them, and no release needs a user correction that it is not general when installed.
+    window_days: 14
+  needs_review: false
+  rationale: "On 2026-12-26 three skills were built and published in one day. The first public repository, ordered in message d54faf96-56fd-846d-9faf-52d72bdc1c8f, was still tied to the assistant, the user and one product, and the user sent it back in message 63a669cf-99a0-8a5a-9484-40291b2e68ee saying it was not general when installed. For the next two she had to state the rule herself, asking in message 744c393a-2a1f-8a25-81b6-9fc3927c05f9 for a public general skill anyone can install with scripts for the public rather than only the assistant, and in message dc8c4da6-7705-8343-b84e-98284d8758da to upload and generalize, then checking in message 275ecd12-1069-8716-b958-b2c2ef1cb893 whether it installs in Claude Code. She also pressed the proof claim in messages 63fd6def-6a70-899e-ba5f-a1c79e141381 and 6d50990a-4682-8aff-87d9-63f055800968, asking whether the skill really helps people and to perfect it so the unproven becomes proven, which the honest unproven label and staged pilot answered. Skill search found find_skills for discovering and installing other people's skills and the shipped custom connector setup, but nothing governing generalizing and releasing a skill built for one user, so a narrow managed skill fills the gap. Healthy counter evidence kept in the method includes the generalization, validator, secret scan and public verification that were done well once she stated the rule."
+  review_after: 2027-01-10T06:38:00.000000+00:00
+  reviewed_at: 2026-12-27T06:38:00.000000+00:00

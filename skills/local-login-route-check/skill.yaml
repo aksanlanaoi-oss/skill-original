@@ -1,0 +1,39 @@
+name: local_login_route_check
+title: Login Route Check
+description: Verify the real login surface before promising a browser, card or terminal route for a local tool or account sign in, confirm the exact domain and account on the card, brief send nothing before verification, and report a login successful only once an authenticated page confirms it.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:662eee5a-2acd-8eb4-a2e2-52d25a839f4f
+  - message:d9cdcb91-870d-8ead-a477-d701fa46b742
+  - message:assistant-msg-5f39e695-2b91-4e37-344f-0a3487041c5f
+  - message:cac0954b-9c39-4b0d-8f57-17a1abbf7292
+  - message:18aef315-68f0-43fe-b068-6b824c9a0d37
+  - message:fbeed8f0-843e-476e-b2da-64d6cced9fa3
+  - message:e075c990-7fee-8736-9698-2aab6fa5bd6c
+  - message:659c747a-7479-85d1-84ae-40717cfea698
+  - message:7841fced-e9fa-815b-ba4d-42d8b770365d
+  - message:assistant-msg-428b500f-bbdf-484d-8fc0-cee20af74b32
+  - message:assistant-msg-0d6f62bb-328f-16b2-6c2b-6721e971e699
+  - message:3352ee83-efda-8919-a15a-300819dd540a
+  - message:assistant-msg-b110be8d-bb85-c0b7-8136-bf197076ec77
+  - message:67528702-ebe5-869f-a94d-8847c5486b1d
+  - message:d6cba43a-3633-8098-bc26-a3540d67f236
+  - message:a8e7eb00-11a1-85cc-9b49-82fb94d71241
+  - message:481100c3-c749-8f37-9ce6-51951c82ee6d
+  - message:assistant-msg-01a2b7fd-39c3-707c-a623-869cf0e130bf
+  - message:assistant-msg-01a2b7fe-5317-78f7-9eb1-8c86450e62e8
+  - message:assistant-msg-adb78d6f-f9bf-c822-32be-99711fdaf9c5
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install sign ins, the actual login surface is verified before any route is promised, a missing safe entry route is stated plainly at the start with the real choices once, no browser or card that cannot complete the sign in is opened or offered, a set aside alternative is not pushed again, no secret sent in chat is used or stored, login success is claimed only on an authenticated page, an empty form loop is reported as failure with no credential resubmission, and a backup browser is checked for internet reach and credential route before a login is promised there. The exact domain variant and account are confirmed before a secure card, the card sits in the same message that names them with one card active, a send nothing to chat brief precedes any triggered verification, and a code that arrives in chat is never forwarded to a browser task or reported as the means of success.
+    window_days: 14
+  needs_review: false
+  rationale: "On 2026-12-22 a locally installed storage tool turned out to sign in only through a terminal wizard on the agent machine. The user asked for a login card in message 662eee5a-2acd-8eb4-a2e2-52d25a839f4f and a secure card for two secrets in message d9cdcb91-870d-8ead-a477-d701fa46b742 after being told to enter them on its page, and only then came the correction in message assistant-msg-5f39e695-2b91-4e37-344f-0a3487041c5f that no browser login exists. Hours later the same shape repeated. She asked where the browser was in messages cac0954b-9c39-4b0d-8f57-17a1abbf7292 and fbeed8f0-843e-476e-b2da-64d6cced9fa3, said she wanted to sign in on the agent machine in message 18aef315-68f0-43fe-b068-6b824c9a0d37 and locally in message e075c990-7fee-8736-9698-2aab6fa5bd6c, was offered terminal entry through browser takeover, and twice sent an app id in chat. Skill search found no local login route skill, and the shipped custom connector setup skill covers registered API access rather than terminal only tools. Healthy counter-evidence that day included secure cards used correctly for real website sign ins and a checksum mismatch that stopped an APK being sent."
+  update_2026_12_27: "On 2026-12-26 a website login was announced as successful in message assistant-msg-428b500f-bbdf-484d-8fc0-cee20af74b32 after the user asked in message 7841fced-e9fa-815b-ba4d-42d8b770365d whether it worked, then corrected in message assistant-msg-0d6f62bb-328f-16b2-6c2b-6721e971e699 when the robot check passed but the site returned to an empty login form in a loop, the same loop the user had hit herself in message 3352ee83-efda-8919-a15a-300819dd540a. A backup locally installed browser was then tried for the same login and only afterwards reported in message assistant-msg-b110be8d-bb85-c0b7-8136-bf197076ec77 as unable to reach the internet from this machine at all, before she postponed the login in message 67528702-ebe5-869f-a94d-8847c5486b1d. Success only on an authenticated page, an empty form loop as failure with no credential resubmission, and checking a backup browser egress and credential route before promising a login there are now codified. Healthy counter evidence kept includes the honest correction, refusing to repeat the credential, and closing the waiting window at once when she postponed."
+  update_2026_12_28: "On 2026-12-27 a new account sign in needed three secure cards. The user asked where the card was in messages d6cba43a-3633-8098-bc26-a3540d67f236 and a8e7eb00-11a1-85cc-9b49-82fb94d71241 because the card was announced in a separate message and the first two cards were for the wrong domain variant of the service, which she corrected in message 481100c3-c749-8f37-9ce6-51951c82ee6d. Later, linking a second account, the start message assistant-msg-01a2b7fd-39c3-707c-a623-869cf0e130bf said email verification would be settled through that email without first saying to send nothing to chat, a verification code then arrived in chat and was forwarded in message assistant-msg-01a2b7fe-5317-78f7-9eb1-8c86450e62e8 and reported as the means of success in message assistant-msg-adb78d6f-f9bf-c822-32be-99711fdaf9c5, against the existing do not use rule. The code value is recorded nowhere here. Confirming the exact domain variant and account before a card, putting the card in the same message that names them, briefing send nothing before triggering verification, and never forwarding a chat code to a browser task are now codified. Healthy counter evidence kept includes the eventual authenticated account status verification and no purchase or card being entered."
+  review_after: 2027-01-05T15:59:00.000000+00:00
+  reviewed_at: 2026-12-22T15:59:00.000000+00:00

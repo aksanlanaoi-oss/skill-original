@@ -1,0 +1,5 @@
+name: "ffmpeg_video"
+title: "FFmpeg Video (Upgraded)"
+description: "Assemble, convert, subtitle and verify videos with FFmpeg 8, including the proven multi narrator phrase video pipeline with normalized audio, slow repeats and embedded subtitles."
+category: "Media and creation"
+include_in_prompt: true

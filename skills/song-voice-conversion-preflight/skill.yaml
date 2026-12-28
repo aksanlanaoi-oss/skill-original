@@ -1,0 +1,20 @@
+name: song_voice_conversion_preflight
+title: Song Voice Conversion Preflight
+description: Check melody source and vocal separability and get a short sample approved before converting or regenerating a song in another voice or language.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:ef0c96de-26c3-8d95-a30f-88d3cfc0923c
+  - ~/.claude/skills/voice_clone/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install song conversion or regeneration work, every job begins with a stated melody source and separability check and a short sample approval before the full song, and no full-length delivery is rejected for a melody mismatch or retained original voices first disclosed at delivery.
+    window_days: 21
+  needs_review: false
+  rationale: The same expectation mismatch recurred three times. ACE-Step samples for Bintang Kehidupan were rejected because the generated melody was not the actual song, Duri Terlindung versions delivered 2026-12-11 did not match the original melody, and the Thanh Tai Ban Lang Em conversion was cancelled by the user in message:ef0c96de-26c3-8d95-a30f-88d3cfc0923c after the inseparability of chorus backing and lead voice was disclosed at delivery rather than before conversion. The existing voice_clone skill at ~/.claude/skills/voice_clone/SKILL.md (revision 82feaa127bc50a9dcd0eda231e699de58dba91c784c6aa128510e8559e6c780d) covers tool choice, sample requirements and the conversion pipeline but has no melody-source or separability preflight and no sample-approval gate, and it carries learning null in the inventory so this loop cannot update it. A narrow managed preflight skill fills that gap without duplicating the pipeline. Other surfaces checked support no further change. Cron runs had zero failures, TikTok Bagian 10 to 12 published one by one with verification, the deterministic handoff-suppression hypotheses concern system policy cadence outside skill and connector docs, and the 94 tool failures are diffuse exec, login and browser failures plus expected region-blocked media.generate_video refusals with no single documentable mechanism.
+  review_after: 2027-01-03T03:43:27.185576+00:00
+  reviewed_at: 2026-12-13T03:43:27.185576+00:00
+  run_id: sirun_2c64250d1e22446fa1c6bc535f0fbf04

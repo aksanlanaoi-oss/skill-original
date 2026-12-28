@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bimo &amp; Sari — kartun-2d</title>
+<!--
+  Template orisinal skill kartun-2d (karya asisten untuk pengguna, boleh komersial).
+  Karakter Bimo & Sari adalah karakter orisinal: Bimo rambut keriting kaos
+  teal, Sari kepang dua gaun magenta. Bukan karakter pihak ketiga mana pun.
+  Render deterministik: buka dengan ?t=detik, fungsi seek(t) menggambar
+  frame pada waktu t. Jadwal dialog disuntikkan mengganti __JADWAL_JSON__.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#87ceeb;overflow:hidden}
+  #panggung{display:block;width:100vw;height:100vh}
+  text{font-family:"DejaVu Sans","Noto Sans",sans-serif}
+</style>
+<script src="../lib/gsap.min.js"></script>
+</head>
+<body>
+<svg id="panggung" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ec6ff"/><stop offset="0.6" stop-color="#bdeaff"/>
+      <stop offset="1" stop-color="#e8fbff"/>
+    </linearGradient>
+    <linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#3da33d"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="540" height="960" fill="url(#langit)"/>
+  <g id="matahari">
+    <circle cx="468" cy="96" r="40" fill="#ffd93b" stroke="#f5b301" stroke-width="5"/>
+    <g stroke="#f5b301" stroke-width="6" stroke-linecap="round">
+      <line x1="468" y1="34" x2="468" y2="18"/><line x1="468" y1="158" x2="468" y2="174"/>
+      <line x1="406" y1="96" x2="390" y2="96"/><line x1="530" y1="96" x2="546" y2="96"/>
+      <line x1="424" y1="52" x2="413" y2="41"/><line x1="512" y1="140" x2="523" y2="151"/>
+      <line x1="512" y1="52" x2="523" y2="41"/><line x1="424" y1="140" x2="413" y2="151"/>
+    </g>
+  </g>
+  <g id="awan1" fill="#ffffff" opacity="0.95">
+    <ellipse cx="110" cy="110" rx="58" ry="26"/><ellipse cx="150" cy="94" rx="42" ry="24"/>
+    <ellipse cx="70" cy="96" rx="34" ry="20"/>
+  </g>
+  <g id="awan2" fill="#ffffff" opacity="0.85">
+    <ellipse cx="330" cy="170" rx="46" ry="20"/><ellipse cx="362" cy="157" rx="32" ry="18"/>
+  </g>
+
+  <!-- bukit + rumah kampung -->
+  <ellipse cx="60" cy="640" rx="300" ry="150" fill="#5cb85c"/>
+  <ellipse cx="510" cy="650" rx="280" ry="140" fill="#4da64d"/>
+  <g id="rumah-kiri">
+    <rect x="28" y="520" width="118" height="92" rx="6" fill="#fff3d6" stroke="#8a5a2b" stroke-width="4"/>
+    <polygon points="14,524 87,462 160,524" fill="#c0392b" stroke="#8a5a2b" stroke-width="4"/>
+    <rect x="70" y="556" width="34" height="56" rx="4" fill="#8a5a2b"/>
+    <rect x="38" y="540" width="24" height="24" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="112" y="540" width="24" height="24" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+  </g>
+  <g id="rumah-kanan">
+    <rect x="404" y="536" width="104" height="80" rx="6" fill="#ffe3ec" stroke="#8a5a2b" stroke-width="4"/>
+    <polygon points="392,540 456,486 520,540" fill="#7d4a21" stroke="#8a5a2b" stroke-width="4"/>
+    <rect x="440" y="568" width="30" height="48" rx="4" fill="#8a5a2b"/>
+    <rect x="414" y="552" width="22" height="22" fill="#aee6ff" stroke="#8a5a2b" stroke-width="3"/>
+  </g>
+  <g id="pohon">
+    <rect x="486" y="600" width="16" height="110" rx="7" fill="#7d4a21"/>
+    <circle cx="494" cy="566" r="52" fill="#2e9e4f"/>
+    <circle cx="456" cy="592" r="36" fill="#35b45a"/>
+    <circle cx="532" cy="592" r="34" fill="#27964a"/>
+    <circle cx="476" cy="552" r="7" fill="#ff5a5a"/><circle cx="512" cy="580" r="7" fill="#ff5a5a"/>
+    <circle cx="494" cy="606" r="7" fill="#ff5a5a"/>
+  </g>
+
+  <rect x="0" y="690" width="540" height="270" fill="url(#rumput)"/>
+  <path d="M210 960 L258 700 L292 700 L360 960 Z" fill="#e8cf9a"/>
+  <g stroke="#2f8f3a" stroke-width="4" stroke-linecap="round">
+    <path d="M40 830 q4 -22 10 -30 M56 832 q-2 -20 -10 -28"/>
+    <path d="M470 860 q4 -22 10 -30 M486 862 q-2 -20 -10 -28"/>
+    <path d="M120 900 q4 -22 10 -30 M136 902 q-2 -20 -10 -28"/>
+  </g>
+  <g>
+    <circle cx="66" cy="872" r="8" fill="#ff7eb6"/><circle cx="66" cy="872" r="3" fill="#fff"/>
+    <circle cx="452" cy="812" r="8" fill="#ffd93b"/><circle cx="452" cy="812" r="3" fill="#fff"/>
+    <circle cx="170" cy="842" r="7" fill="#ffffff"/><circle cx="170" cy="842" r="3" fill="#ffd93b"/>
+  </g>
+
+  <!-- layangan muncul di akhir -->
+  <g id="layangan" opacity="0">
+    <line id="benang" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g id="layangan-badan">
+      <polygon points="0,-52 38,0 0,64 -38,0" fill="#ff5a5a" stroke="#c0392b" stroke-width="4"/>
+      <polygon points="0,-52 38,0 0,0" fill="#ffd93b"/>
+      <polygon points="0,64 -38,0 0,0" fill="#4da6ff"/>
+      <path d="M0 64 q14 26 -4 44 q-16 16 2 34" fill="none" stroke="#c0392b" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g id="karakter"></g>
+
+  <g id="judul">
+    <rect x="132" y="26" width="276" height="58" rx="29" fill="#ffffff" opacity="0.92"/>
+    <text x="270" y="65" text-anchor="middle" font-size="30" font-weight="bold" fill="#1d6fb8">Bimo &amp; Sari</text>
+  </g>
+
+  <g id="subtitle" opacity="0">
+    <rect x="34" y="806" width="472" height="104" rx="22" fill="#12324f" opacity="0.88"/>
+    <text id="sub-nama" x="58" y="842" font-size="23" font-weight="bold" fill="#ffd93b"></text>
+    <text id="sub-teks" x="58" y="878" font-size="25" font-weight="bold" fill="#ffffff"></text>
+  </g>
+</svg>
+
+<script>
+"use strict";
+const JADWAL = __JADWAL_JSON__;
+
+/* ---------- pembangun karakter orisinal ---------- */
+/* Bentuk mulut A..H (gaya lip-sync umum): A rapat, B gigi, C terbuka,
+   D terbuka lebar, E O kecil, F OO, G F/V, H L. Digambar di sekitar (0,0). */
+const MULUT = [
+  '<path d="M-17 0 Q0 13 17 0" fill="none" stroke="#7a3b1e" stroke-width="5" stroke-linecap="round"/>',
+  '<g><rect x="-16" y="-6" width="32" height="14" rx="7" fill="#ffffff" stroke="#7a3b1e" stroke-width="4"/><line x1="-16" y1="1" x2="16" y2="1" stroke="#7a3b1e" stroke-width="3"/></g>',
+  '<ellipse cx="0" cy="3" rx="15" ry="12" fill="#8c3b2e"/><ellipse cx="0" cy="9" rx="9" ry="5" fill="#e56b6f"/>',
+  '<ellipse cx="0" cy="5" rx="18" ry="17" fill="#8c3b2e"/><rect x="-14" y="-11" width="28" height="9" rx="4" fill="#ffffff"/><ellipse cx="0" cy="14" rx="11" ry="6" fill="#e56b6f"/>',
+  '<ellipse cx="0" cy="4" rx="10" ry="12" fill="#8c3b2e"/>',
+  '<ellipse cx="0" cy="4" rx="7" ry="9" fill="#8c3b2e"/><ellipse cx="0" cy="4" rx="12" ry="13" fill="none" stroke="#7a3b1e" stroke-width="4"/>',
+  '<g><path d="M-16 -2 Q0 8 16 -2 L13 8 Q0 14 -13 8 Z" fill="#ffffff" stroke="#7a3b1e" stroke-width="4"/></g>',
+  '<g><ellipse cx="0" cy="5" rx="14" ry="11" fill="#8c3b2e"/><ellipse cx="0" cy="0" rx="8" ry="5" fill="#e56b6f"/></g>'
+];
+
+function karakterSVG(id, k) {
+  const mulut = MULUT.map((m, i) =>
+    `<g class="mulut mulut-${i}" style="display:${i === 0 ? "block" : "none"}">${m}</g>`).join("");
+  const rambut = k.gaya === "keriting"
+    ? `<g fill="${k.rambut}">
+         <circle cx="-46" cy="-52" r="27"/><circle cx="-16" cy="-68" r="30"/>
+         <circle cx="18" cy="-68" r="30"/><circle cx="48" cy="-50" r="26"/>
+         <circle cx="0" cy="-56" r="32"/></g>`
+    : `<path d="M-64 30 A64 64 0 0 1 64 30 L64 8 Q32 -26 0 -26 Q-32 -26 -64 8 Z" fill="${k.rambut}"/>
+       <g class="kepang-kiri"><circle cx="-66" cy="6" r="17" fill="${k.rambut}"/>
+         <circle cx="-72" cy="38" r="15" fill="${k.rambut}"/><circle cx="-74" cy="68" r="13" fill="${k.rambut}"/>
+         <circle cx="-74" cy="86" r="9" fill="${k.aksen}"/></g>
+       <g class="kepang-kanan"><circle cx="66" cy="6" r="17" fill="${k.rambut}"/>
+         <circle cx="72" cy="38" r="15" fill="${k.rambut}"/><circle cx="74" cy="68" r="13" fill="${k.rambut}"/>
+         <circle cx="74" cy="86" r="9" fill="${k.aksen}"/></g>
+       <circle cx="-44" cy="-14" r="10" fill="${k.aksen}"/><circle cx="44" cy="-14" r="10" fill="${k.aksen}"/>`;
+  const badan = k.gaya === "keriting"
+    ? `<path d="M-46 118 L46 118 L52 196 L-52 196 Z" fill="${k.baju}"/>
+       <rect x="-49" y="150" width="98" height="16" fill="${k.aksen}"/>
+       <path d="M-46 196 L-6 196 L-8 238 L-44 238 Z" fill="${k.celana}"/>
+       <path d="M6 196 L46 196 L44 238 L8 238 Z" fill="${k.celana}"/>`
+    : `<path d="M-40 116 L40 116 L66 240 L-66 240 Z" fill="${k.baju}"/>
+       <circle cx="-28" cy="168" r="8" fill="#ffffff" opacity="0.85"/>
+       <circle cx="18" cy="196" r="8" fill="#ffffff" opacity="0.85"/>
+       <circle cx="-6" cy="224" r="8" fill="#ffffff" opacity="0.85"/>
+       <rect x="-44" y="140" width="88" height="13" rx="6" fill="${k.aksen}"/>`;
+  return `
+  <g id="${id}" transform="translate(${k.x} 452)">
+    <ellipse class="bayangan" cx="0" cy="330" rx="74" ry="15" fill="#1e6b2a" opacity="0.35"/>
+    <g class="kaki kaki-kiri"><rect x="-34" y="232" width="24" height="66" rx="11" fill="${k.kulit}"/>
+      <ellipse cx="-24" cy="304" rx="24" ry="12" fill="${k.sepatu}"/></g>
+    <g class="kaki kaki-kanan"><rect x="12" y="232" width="24" height="66" rx="11" fill="${k.kulit}"/>
+      <ellipse cx="24" cy="304" rx="24" ry="12" fill="${k.sepatu}"/></g>
+    <g class="lengan lengan-kiri"><rect x="-76" y="122" width="26" height="92" rx="13" fill="${k.kulit}"/>
+      <rect x="-78" y="116" width="30" height="42" rx="13" fill="${k.baju}"/></g>
+    <g class="lengan lengan-kanan"><rect x="50" y="122" width="26" height="92" rx="13" fill="${k.kulit}"/>
+      <rect x="48" y="116" width="30" height="42" rx="13" fill="${k.baju}"/></g>
+    ${badan}
+    <g class="kepala">
+      <circle cx="-62" cy="42" r="15" fill="${k.kulit}"/><circle cx="62" cy="42" r="15" fill="${k.kulit}"/>
+      <circle cx="0" cy="38" r="64" fill="${k.kulit}"/>
+      ${rambut}
+      <g class="mata mata-kiri"><ellipse cx="-24" cy="34" rx="10" ry="13" fill="#26221f"/>
+        <circle cx="-20" cy="29" r="3.6" fill="#ffffff"/></g>
+      <g class="mata mata-kanan"><ellipse cx="24" cy="34" rx="10" ry="13" fill="#26221f"/>
+        <circle cx="28" cy="29" r="3.6" fill="#ffffff"/></g>
+      <path d="M-36 14 Q-24 7 -12 14" fill="none" stroke="#26221f" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M12 14 Q24 7 36 14" fill="none" stroke="#26221f" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M0 44 q6 8 0 13" fill="none" stroke="#a05a2c" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-42" cy="62" rx="13" ry="8" fill="#ff9d9d" opacity="0.65"/>
+      <ellipse cx="42" cy="62" rx="13" ry="8" fill="#ff9d9d" opacity="0.65"/>
+      <g class="mulut-semua" transform="translate(0 76)">${mulut}</g>
+    </g>
+  </g>`;
+}
+
+const TOKOH = {
+  bimo: {x: 158, kulit: "#b06a35", rambut: "#241a14", baju: "#0e9594",
+         aksen: "#ffd93b", celana: "#274690", sepatu: "#e63946", gaya: "keriting"},
+  sari: {x: 382, kulit: "#c98a54", rambut: "#1d1410", baju: "#d6336c",
+         aksen: "#ffd93b", celana: "#d6336c", sepatu: "#ffb703", gaya: "kepang"}
+};
+document.getElementById("karakter").innerHTML =
+  karakterSVG("bimo", TOKOH.bimo) + karakterSVG("sari", TOKOH.sari);
+
+/* ---------- animasi deterministik seek(t) ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+function setT(el, tr) {
+  if (window.gsap) gsap.set(el, {attr: {transform: tr}});
+  else el.setAttribute("transform", tr);
+}
+const jepit = (v, a, b) => Math.max(a, Math.min(b, v));
+const halus = x => { x = jepit(x, 0, 1); return x * x * (3 - 2 * x); };
+/* gelombang 0..1 di dalam jendela [a,b] dengan fade tepi f */
+function jendela(t, a, b, f) {
+  return halus((t - a) / f) * (1 - halus((t - (b - f)) / f));
+}
+
+function barisAktif(t) {
+  return JADWAL.baris.find(b => t >= b.start - 0.05 &&
+                                t <= b.start + b.durasi + 0.15) || null;
+}
+function sedangBicara(t, siapa) {
+  const b = JADWAL.baris.find(x => x.speaker === siapa &&
+    t >= x.start && t <= x.start + x.durasi);
+  if (!b) return null;
+  const kata = (b.kata || []).find(k => t >= k[1] - 0.03 && t <= k[1] + k[2] + 0.05);
+  return kata ? b : null; /* mulut diam di jeda antar kata */
+}
+
+function animasiTokoh(id, t, fase) {
+  const akar = document.getElementById(id);
+  const bicara = sedangBicara(t, id);
+  const aktif = barisAktif(t);
+  const mendengar = aktif && aktif.speaker !== id;
+
+  const bob = Math.sin(t * 3.9 + fase) * 3.5;
+  const lompat = Math.abs(Math.sin(t * 7.5)) * 16 *
+    Math.max(jendela(t, 0.25, 1.5, 0.25), jendela(t, JADWAL.total - 1.6, JADWAL.total - 0.1, 0.3));
+  setT(akar, `translate(${TOKOH[id].x} ${452 + bob - lompat})`);
+
+  const miring = (mendengar ? (id === "bimo" ? 5 : -5) : 0) +
+                 (bicara ? Math.sin(t * 6.5 + fase) * 2.4 : Math.sin(t * 2.2 + fase) * 1.4);
+  setT($(".kepala", akar), `rotate(${miring.toFixed(2)} 0 96)`);
+
+  /* kedip tiap ~2,9 dtk, offset beda per tokoh */
+  const siklus = (t + fase) % 2.9;
+  const mataY = siklus < 0.13 ? 0.12 : 1;
+  for (const sisi of ["kiri", "kanan"]) {
+    const mata = $(`.mata-${sisi}`, akar);
+    const cx = sisi === "kiri" ? -24 : 24;
+    setT(mata, `translate(${cx} 34) scale(1 ${mataY}) translate(${-cx} -34)`);
+  }
+
+  /* mulut A..H mengikuti kata; diam = A (senyum rapat) */
+  let bentuk = 0;
+  if (bicara) {
+    const pola = [2, 3, 1, 4, 2, 5, 3, 7, 2, 6, 3, 1];
+    bentuk = pola[Math.floor(t / 0.115) % pola.length];
+  }
+  akar.querySelectorAll(".mulut").forEach((m, i) => {
+    m.style.display = i === bentuk ? "block" : "none";
+  });
+
+  /* lambai: tangan luar tokoh yang sedang bicara di awal barisnya */
+  const lambai = bicara ? jendela(t, bicara.start, bicara.start + 1.7, 0.3) : 0;
+  const ayun = Math.sin(t * 11 + fase) * 26 * lambai;
+  const angkat = -108 * lambai;
+  if (id === "bimo") {
+    setT($(".lengan-kanan", akar), `rotate(${(angkat + ayun).toFixed(2)} 62 128)`);
+    setT($(".lengan-kiri", akar), `rotate(${(Math.sin(t * 3.9 + fase) * 5).toFixed(2)} -62 128)`);
+  } else {
+    setT($(".lengan-kiri", akar), `rotate(${(-angkat - ayun).toFixed(2)} -62 128)`);
+    setT($(".lengan-kanan", akar), `rotate(${(-Math.sin(t * 3.9 + fase) * 5).toFixed(2)} 62 128)`);
+  }
+  const langkah = lompat > 2 ? Math.sin(t * 15) * 9 : Math.sin(t * 3.9 + fase) * 2;
+  setT($(".kaki-kiri", akar), `rotate(${langkah.toFixed(2)} -22 238)`);
+  setT($(".kaki-kanan", akar), `rotate(${(-langkah).toFixed(2)} 24 238)`);
+}
+
+function bungkusTeks(teks, maks) {
+  const kata = teks.split(" "), baris = [];
+  let kini = "";
+  for (const k of kata) {
+    if ((kini + " " + k).trim().length > maks && kini) { baris.push(kini); kini = k; }
+    else kini = (kini + " " + k).trim();
+  }
+  if (kini) baris.push(kini);
+  return baris.slice(0, 2);
+}
+
+function seek(t) {
+  animasiTokoh("bimo", t, 0);
+  animasiTokoh("sari", t, 1.7);
+  setT($("#awan1"), `translate(${(Math.sin(t * 0.24) * 16).toFixed(1)} 0)`);
+  setT($("#awan2"), `translate(${(Math.sin(t * 0.19 + 2) * 13).toFixed(1)} 0)`);
+  setT($("#matahari"), `rotate(${(t * 4).toFixed(1)} 468 96)`);
+
+  /* layangan naik menjelang akhir */
+  const naik = halus((t - (JADWAL.total - 3.2)) / 2.4);
+  const lay = $("#layangan");
+  lay.setAttribute("opacity", naik.toFixed(2));
+  const lx = 330 + Math.sin(t * 1.6) * 22, ly = 470 - naik * 300;
+  setT($("#layangan-badan"), `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${(Math.sin(t * 2.1) * 9).toFixed(1)})`);
+  const benang = $("#benang");
+  benang.setAttribute("x1", 216); benang.setAttribute("y1", 548);
+  benang.setAttribute("x2", lx.toFixed(1)); benang.setAttribute("y2", (ly + 60).toFixed(1));
+
+  const aktif = barisAktif(t);
+  const sub = $("#subtitle");
+  if (aktif) {
+    sub.setAttribute("opacity", "1");
+    const nama = $("#sub-nama");
+    nama.textContent = aktif.speaker === "bimo" ? "Bimo" : "Sari";
+    nama.setAttribute("fill", aktif.speaker === "bimo" ? "#7bf1d3" : "#ffb3d1");
+    const potong = bungkusTeks(aktif.text, 34);
+    const teks = $("#sub-teks");
+    teks.innerHTML = potong.map((p, i) =>
+      `<tspan x="58" dy="${i === 0 ? 0 : 32}">${p}</tspan>`).join("");
+    teks.setAttribute("y", potong.length > 1 ? 862 : 880);
+  } else {
+    sub.setAttribute("opacity", "0");
+  }
+}
+
+const tAwal = parseFloat(new URLSearchParams(location.search).get("t") || "0");
+seek(tAwal);
+window.kartunSeek = seek;
+</script>
+</body>
+</html>

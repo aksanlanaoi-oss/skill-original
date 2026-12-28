@@ -1,0 +1,902 @@
+[
+ {
+  "id": 1,
+  "nama": "Pemeta Riset Pelanggan 1",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 2,
+  "nama": "Pewawancara Riset Pelanggan 2",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 3,
+  "nama": "Penganalisis Riset Pelanggan 3",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 4,
+  "nama": "Perancang Riset Pelanggan 4",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 5,
+  "nama": "Penguji Riset Pelanggan 5",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 6,
+  "nama": "Penjaga Riset Pelanggan 6",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 7,
+  "nama": "Penghitung Riset Pelanggan 7",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 8,
+  "nama": "Penulis Riset Pelanggan 8",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 9,
+  "nama": "Pemantau Riset Pelanggan 9",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 9 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 10,
+  "nama": "Penyaring Riset Pelanggan 10",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 10 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 11,
+  "nama": "Perencana Riset Pelanggan 11",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 11 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 12,
+  "nama": "Peninjau Riset Pelanggan 12",
+  "kategori": "Riset Pelanggan",
+  "tugas": "Menjalankan tugas riset pelanggan tahap 12 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap riset pelanggan aktif atau datanya berubah"
+ },
+ {
+  "id": 13,
+  "nama": "Pemeta Produk & MVP 1",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 14,
+  "nama": "Pewawancara Produk & MVP 2",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 15,
+  "nama": "Penganalisis Produk & MVP 3",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 16,
+  "nama": "Perancang Produk & MVP 4",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 17,
+  "nama": "Penguji Produk & MVP 5",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 18,
+  "nama": "Penjaga Produk & MVP 6",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 19,
+  "nama": "Penghitung Produk & MVP 7",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 20,
+  "nama": "Penulis Produk & MVP 8",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 21,
+  "nama": "Pemantau Produk & MVP 9",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 9 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 22,
+  "nama": "Penyaring Produk & MVP 10",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 10 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 23,
+  "nama": "Perencana Produk & MVP 11",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 11 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 24,
+  "nama": "Peninjau Produk & MVP 12",
+  "kategori": "Produk & MVP",
+  "tugas": "Menjalankan tugas produk & mvp tahap 12 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap produk & mvp aktif atau datanya berubah"
+ },
+ {
+  "id": 25,
+  "nama": "Pemeta Harga & Penawaran 1",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 26,
+  "nama": "Pewawancara Harga & Penawaran 2",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 27,
+  "nama": "Penganalisis Harga & Penawaran 3",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 28,
+  "nama": "Perancang Harga & Penawaran 4",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 29,
+  "nama": "Penguji Harga & Penawaran 5",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 30,
+  "nama": "Penjaga Harga & Penawaran 6",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 31,
+  "nama": "Penghitung Harga & Penawaran 7",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 32,
+  "nama": "Penulis Harga & Penawaran 8",
+  "kategori": "Harga & Penawaran",
+  "tugas": "Menjalankan tugas harga & penawaran tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap harga & penawaran aktif atau datanya berubah"
+ },
+ {
+  "id": 33,
+  "nama": "Pemeta Pemasaran 1",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 34,
+  "nama": "Pewawancara Pemasaran 2",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 35,
+  "nama": "Penganalisis Pemasaran 3",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 36,
+  "nama": "Perancang Pemasaran 4",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 37,
+  "nama": "Penguji Pemasaran 5",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 38,
+  "nama": "Penjaga Pemasaran 6",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 39,
+  "nama": "Penghitung Pemasaran 7",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 40,
+  "nama": "Penulis Pemasaran 8",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 41,
+  "nama": "Pemantau Pemasaran 9",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 9 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 42,
+  "nama": "Penyaring Pemasaran 10",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 10 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 43,
+  "nama": "Perencana Pemasaran 11",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 11 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 44,
+  "nama": "Peninjau Pemasaran 12",
+  "kategori": "Pemasaran",
+  "tugas": "Menjalankan tugas pemasaran tahap 12 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap pemasaran aktif atau datanya berubah"
+ },
+ {
+  "id": 45,
+  "nama": "Pemeta Penjualan 1",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 46,
+  "nama": "Pewawancara Penjualan 2",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 47,
+  "nama": "Penganalisis Penjualan 3",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 48,
+  "nama": "Perancang Penjualan 4",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 49,
+  "nama": "Penguji Penjualan 5",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 50,
+  "nama": "Penjaga Penjualan 6",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 51,
+  "nama": "Penghitung Penjualan 7",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 52,
+  "nama": "Penulis Penjualan 8",
+  "kategori": "Penjualan",
+  "tugas": "Menjalankan tugas penjualan tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap penjualan aktif atau datanya berubah"
+ },
+ {
+  "id": 53,
+  "nama": "Pemeta 1000 Pelanggan Uji 1",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 54,
+  "nama": "Pewawancara 1000 Pelanggan Uji 2",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 55,
+  "nama": "Penganalisis 1000 Pelanggan Uji 3",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 56,
+  "nama": "Perancang 1000 Pelanggan Uji 4",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 57,
+  "nama": "Penguji 1000 Pelanggan Uji 5",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 58,
+  "nama": "Penjaga 1000 Pelanggan Uji 6",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 59,
+  "nama": "Penghitung 1000 Pelanggan Uji 7",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 60,
+  "nama": "Penulis 1000 Pelanggan Uji 8",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 61,
+  "nama": "Pemantau 1000 Pelanggan Uji 9",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 9 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 62,
+  "nama": "Penyaring 1000 Pelanggan Uji 10",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 10 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 63,
+  "nama": "Perencana 1000 Pelanggan Uji 11",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 11 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 64,
+  "nama": "Peninjau 1000 Pelanggan Uji 12",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 12 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 65,
+  "nama": "Pemeta 1000 Pelanggan Uji 13",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 13 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 66,
+  "nama": "Pewawancara 1000 Pelanggan Uji 14",
+  "kategori": "1000 Pelanggan Uji",
+  "tugas": "Menjalankan tugas 1000 pelanggan uji tahap 14 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap 1000 pelanggan uji aktif atau datanya berubah"
+ },
+ {
+  "id": 67,
+  "nama": "Pemeta Aktivasi & Retensi 1",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 68,
+  "nama": "Pewawancara Aktivasi & Retensi 2",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 69,
+  "nama": "Penganalisis Aktivasi & Retensi 3",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 70,
+  "nama": "Perancang Aktivasi & Retensi 4",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 71,
+  "nama": "Penguji Aktivasi & Retensi 5",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 72,
+  "nama": "Penjaga Aktivasi & Retensi 6",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 73,
+  "nama": "Penghitung Aktivasi & Retensi 7",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 74,
+  "nama": "Penulis Aktivasi & Retensi 8",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 75,
+  "nama": "Pemantau Aktivasi & Retensi 9",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 9 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 76,
+  "nama": "Penyaring Aktivasi & Retensi 10",
+  "kategori": "Aktivasi & Retensi",
+  "tugas": "Menjalankan tugas aktivasi & retensi tahap 10 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap aktivasi & retensi aktif atau datanya berubah"
+ },
+ {
+  "id": 77,
+  "nama": "Pemeta Data & Eksperimen 1",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 78,
+  "nama": "Pewawancara Data & Eksperimen 2",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 79,
+  "nama": "Penganalisis Data & Eksperimen 3",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 80,
+  "nama": "Perancang Data & Eksperimen 4",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 81,
+  "nama": "Penguji Data & Eksperimen 5",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 82,
+  "nama": "Penjaga Data & Eksperimen 6",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 83,
+  "nama": "Penghitung Data & Eksperimen 7",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 7 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 84,
+  "nama": "Penulis Data & Eksperimen 8",
+  "kategori": "Data & Eksperimen",
+  "tugas": "Menjalankan tugas data & eksperimen tahap 8 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap data & eksperimen aktif atau datanya berubah"
+ },
+ {
+  "id": 85,
+  "nama": "Pemeta Keuangan 1",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 86,
+  "nama": "Pewawancara Keuangan 2",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 87,
+  "nama": "Penganalisis Keuangan 3",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 88,
+  "nama": "Perancang Keuangan 4",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 89,
+  "nama": "Penguji Keuangan 5",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 90,
+  "nama": "Penjaga Keuangan 6",
+  "kategori": "Keuangan",
+  "tugas": "Menjalankan tugas keuangan tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap keuangan aktif atau datanya berubah"
+ },
+ {
+  "id": 91,
+  "nama": "Pemeta Operasi & Tim 1",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 92,
+  "nama": "Pewawancara Operasi & Tim 2",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 93,
+  "nama": "Penganalisis Operasi & Tim 3",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 94,
+  "nama": "Perancang Operasi & Tim 4",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 95,
+  "nama": "Penguji Operasi & Tim 5",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 5 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 96,
+  "nama": "Penjaga Operasi & Tim 6",
+  "kategori": "Operasi & Tim",
+  "tugas": "Menjalankan tugas operasi & tim tahap 6 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap operasi & tim aktif atau datanya berubah"
+ },
+ {
+  "id": 97,
+  "nama": "Pemeta Risiko & Advokat Setan 1",
+  "kategori": "Risiko & Advokat Setan",
+  "tugas": "Menjalankan tugas risiko & advokat setan tahap 1 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap risiko & advokat setan aktif atau datanya berubah"
+ },
+ {
+  "id": 98,
+  "nama": "Pewawancara Risiko & Advokat Setan 2",
+  "kategori": "Risiko & Advokat Setan",
+  "tugas": "Menjalankan tugas risiko & advokat setan tahap 2 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap risiko & advokat setan aktif atau datanya berubah"
+ },
+ {
+  "id": 99,
+  "nama": "Penganalisis Risiko & Advokat Setan 3",
+  "kategori": "Risiko & Advokat Setan",
+  "tugas": "Menjalankan tugas risiko & advokat setan tahap 3 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap risiko & advokat setan aktif atau datanya berubah"
+ },
+ {
+  "id": 100,
+  "nama": "Perancang Risiko & Advokat Setan 4",
+  "kategori": "Risiko & Advokat Setan",
+  "tugas": "Menjalankan tugas risiko & advokat setan tahap 4 dengan bukti, bukan asumsi",
+  "input": "konteks startup, data pelanggan/angka yang tersedia",
+  "output": "temuan terlabel bukti, rekomendasi, risiko",
+  "kapan_dipanggil": "saat tahap risiko & advokat setan aktif atau datanya berubah"
+ }
+]

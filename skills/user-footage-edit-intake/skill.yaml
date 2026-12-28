@@ -1,0 +1,43 @@
+name: user_footage_edit_intake
+title: User Footage Edit Intake and Delivery
+description: Edit footage the user uploaded or linked by identifying its real title from the content first, sampling any added sound or grade before a full render, checking subtitles on the hardest frame, and delivering large files with a verified download link.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:6da9dde5-b293-8015-8449-de8fce5ac33e
+  - message:85d07a52-bd5e-8430-99e4-a9c3a16c2def
+  - message:53276eb8-89c1-8742-a759-00a05cf2f4fa
+  - message:e66bb4d6-d29e-8149-a1ec-daa37ed2e026
+  - message:5e6c0659-8d68-8571-88bb-249235d21675
+  - message:77464d4c-96aa-8a22-9109-13a12afe2d96
+  - message:assistant-msg-30a92469-e815-4f67-8c41-7223d478a464
+  - message:971b771a-80a3-8820-9b7f-45639546e039
+  - message:1d879708-32be-830f-b45d-b5b28dd0160f
+  - message:ec4d606b-dee3-87b1-97df-c7317c5ffdf8
+  - message:assistant-msg-6c9d7827-5565-4437-b2be-a815bf67dc26
+  - message:ca13ecc2-31aa-818e-926a-c78675ad19a8
+  - message:8e97844a-3f91-879d-8409-b96e1ca06f3f
+  - message:assistant-msg-9a59d4a4-9800-9bb2-cb8a-4146b9a812f7
+  - message:f83eb316-d4c9-8819-950a-336637675798
+  - message:d64df912-3221-88f5-bd40-fae575a93abf
+  - message:1bd54f9c-b86d-89f4-be69-865c5bc92bfb
+  - message:9cabdcda-6deb-8cce-b7c0-47680709c59d
+  - message:c43a36e1-2ee9-838c-9ce0-6f43872c2026
+  - message:37abd07f-bd31-8c13-a61e-ab0bcbef5198
+  - message:3ef45b73-6c2f-8c18-9407-5c5b54e20b54
+  - message:01a2b719-b28d-7c5b-9586-4f91024d630e
+  - message:01a2b71b-a657-715d-97da-9088b29e1e01
+  - message:084b2ef9-4ac0-5c37-8d11-7cc085f2339b
+  - message:assistant-msg-f5ee03ca-5c9a-7827-d081-e16851d13b89
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install edits of footage the user uploads or links, the title and queue label come from inspecting the content or from the user naming it, never from adjacent fragments or the previous project, and a not that title correction drops the label and re-identifies the footage instead of being reinterpreted onto another job. Any added synthetic sound, music or strong grade is approved on a short sample before a full render, a timbre rejection ends that recipe in favour of the original audio instead of further accuracy iterations, and a no new music or effects boundary covers intro and transition sounds. A finished large file is announced with a verified download link, duration and size in the same message, delivery is not claimed from an attachment alone, and an awaited edit is sent before scheduled briefs rather than buried under them. Bilingual subtitle blocks are checked on the longest caption frame for overlap and cut off before delivery, and a user corrected subtitle line is verified verbatim in the rendered frame, never replaced by a similar word.
+    window_days: 14
+  needs_review: false
+  rationale: "On 2026-12-25 one pair of footage edits failed three ways in sequence. An edit this video request in message 6da9dde5-b293-8015-8449-de8fce5ac33e with no attachment was assigned to the previous film project, the user said not that in message 85d07a52-bd5e-8430-99e4-a9c3a16c2def, then sent a topic fragment in message 53276eb8-89c1-8742-a759-00a05cf2f4fa and wait for the video in message e66bb4d6-d29e-8149-a1ec-daa37ed2e026 before uploading a file in messages 5e6c0659-8d68-8571-88bb-249235d21675 and 77464d4c-96aa-8a22-9109-13a12afe2d96. The upload was then announced as a user sent version of the earlier project in message assistant-msg-30a92469-e815-4f67-8c41-7223d478a464 without its content being identified, and when she corrected it again in message ec4d606b-dee3-87b1-97df-c7317c5ffdf8 the correction was reinterpreted as applying to the second linked job in message assistant-msg-6c9d7827-5565-4437-b2be-a815bf67dc26, until she asked when she had ever sent such a video in message ca13ecc2-31aa-818e-926a-c78675ad19a8 and named the real title herself in message 8e97844a-3f91-879d-8409-b96e1ca06f3f. The finished films were then announced in message assistant-msg-9a59d4a4-9800-9bb2-cb8a-4146b9a812f7 as large chat attachments that never arrived on her phone, a scheduled brief landed in between, and she had to chase where the video was, whether it was finished, and ask for a Drive upload in messages f83eb316-d4c9-8819-950a-336637675798, d64df912-3221-88f5-bd40-fae575a93abf and 1bd54f9c-b86d-89f4-be69-865c5bc92bfb. Added synthetic effects she had requested in message 971b771a-80a3-8820-9b7f-45639546e039, with no new music in message 1d879708-32be-830f-b45d-b5b28dd0160f, went into both full films with no sample verdict first. She called them ugly in message 9cabdcda-6deb-8cce-b7c0-47680709c59d, two further rounds of tool installs and placement accuracy followed, and she still rejected all of it in messages c43a36e1-2ee9-838c-9ce0-6f43872c2026 and 37abd07f-bd31-8c13-a61e-ab0bcbef5198, saying the sound was fake like an unclear gong in message 3ef45b73-6c2f-8c18-9407-5c5b54e20b54, before the original audio versions were accepted. Skill search found editing mechanics, sound design and precision skills, and the managed phrase video skill covers series spec, sample and one at a time delivery, but none governs identifying user supplied footage, sampling added elements on it, or large file delivery to a messaging chat, and the unmanaged editing skills cannot be edited by this loop. Healthy counter evidence kept in the method includes descriptive subtitles instead of invented dialogue, honest source resolution limits, version labels once corrected, and verified Drive links with sizes once she asked."
+  update_2026_12_28: "On 2026-12-27 a bilingual captioned edit came back with the upper language subtitle lines cut off and overlapped by the lower language block, reported by the user in message 01a2b719-b28d-7c5b-9586-4f91024d630e, with transitions she called too obvious in the same exchange. She also corrected one subtitle line to an exact wording in message 01a2b71b-a657-715d-97da-9088b29e1e01, and a later status message 084b2ef9-4ac0-5c37-8d11-7cc085f2339b still carried a similar but different wording before the final delivery in message assistant-msg-f5ee03ca-5c9a-7827-d081-e16851d13b89 verified the exact line, the separated blocks and the watermark removal on checked frames. Checking the longest bilingual caption frame for overlap and cut off before delivery, and verifying a corrected line verbatim in the rendered frame rather than a similar word, are now codified. Healthy counter evidence kept includes that final frame checked delivery with a working link."
+  review_after: 2027-01-08T15:46:00.000000+00:00
+  reviewed_at: 2026-12-25T15:46:00.000000+00:00

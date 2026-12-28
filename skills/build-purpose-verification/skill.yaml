@@ -1,0 +1,25 @@
+name: build_purpose_verification
+title: Build Purpose Verification
+description: Build what the user actually asked for by restating its real purpose first, never reporting a controller, simulator or format check as done, and fixing until the real purpose works or the blocker is proven.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:57ea6853-eecc-8c40-800d-19b23fdc0fd7
+  - message:assistant-msg-e0030644-e074-463a-88a5-ad6df1ae0319
+  - message:assistant-msg-c066600c-85f6-56a8-77b5-951a8f740aa6
+  - message:d589f469-48e9-810d-9c98-8137b9bdb40a
+  - message:b5e39d3b-9667-85a9-a0b1-33e17aa5f2d8
+  - message:3ad9e839-0a6a-8b6b-89cd-35cad7c43c63
+  - message:7f4f2d4d-ad8e-8847-9f8d-07a2ada233f3
+  - message:f8d6b88c-84c7-8675-bf77-84ab8be0550b
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In post-install build requests, the purpose is restated in the user's terms before building, a controller, simulator or format inspection is never reported as done in place of the real purpose, a partial build is labeled partial with the missing purpose named, a purpose correction rebuilds rather than rewords, and a fix until it works order exhausts the approved routes with a blocker reported only on concrete check evidence.
+    window_days: 14
+  needs_review: false
+  rationale: "On 2026-12-27 the user ordered an emulator application rebuilt and written in Rust for AI agents in message 57ea6853-eecc-8c40-800d-19b23fdc0fd7. The first build was an ADB controller layer over other emulators, announced with its limit in message assistant-msg-e0030644-e074-463a-88a5-ad6df1ae0319 and reported done in message assistant-msg-c066600c-85f6-56a8-77b5-951a8f740aa6, so she corrected in message d589f469-48e9-810d-9c98-8137b9bdb40a that the application itself was to be rewritten in Rust. The rebuild was a virtual simulator, she then had to state in message b5e39d3b-9667-85a9-a0b1-33e17aa5f2d8 that its function is testing created APK files, exclude a named backend in message 3ad9e839-0a6a-8b6b-89cd-35cad7c43c63, restate in message 7f4f2d4d-ad8e-8847-9f8d-07a2ada233f3 that it must test Android applications for real like a phone, and order in message f8d6b88c-84c7-8675-bf77-84ab8be0550b that anything not matching its function be fixed until it truly works without confirmation. Skill search found replica build and test skills from an installed pack and no skill governing purpose restatement or substitute completion, so a narrow managed skill fills the gap. Healthy counter evidence kept in the method includes the honest kernel limit reporting, compiling and running the real toolchain once installed, and moving heavy boot testing to the approved external CPU lane."
+  review_after: 2027-01-11T06:24:00.000000+00:00
+  reviewed_at: 2026-12-28T06:24:00.000000+00:00
